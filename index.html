@@ -103,7 +103,7 @@
   .fp-plates figure img { width: 100%; height: 12rem; object-fit: contain; }
   .fp-zoom { max-width: min(64rem, 94vw); max-height: 94vh; padding: .9rem 1rem 1rem; border: 1.5px solid var(--fp-ink); background: var(--fp-paper); color: var(--fp-ink); }
   .fp-zoom::backdrop { background: rgba(0, 0, 0, .72); }
-  .fp-zoom img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; }
+  .fp-zoom img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; filter: grayscale(1) contrast(1.05); }
   .fp-zoom p { font-size: .85rem; line-height: 1.45; margin: .6rem 0 0; max-width: 52rem; }
   .fp-zoom .credit { color: var(--fp-ink-2); font-style: italic; }
   .fp-zoom button { float: right; margin: 0 0 .4rem .6rem; font: inherit; font-size: .8rem; background: none; color: inherit; border: 1px solid var(--fp-ink); padding: .1rem .55rem; cursor: pointer; }
@@ -176,7 +176,7 @@
   .fp-ov-plates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; }
   .fp-ov-plate { display: grid; align-content: start; gap: .1rem; color: inherit; text-decoration: none; }
   .fp-ov-plate img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid var(--fp-ink-3);
-                     margin-bottom: .35rem; background: var(--fp-ink-3); }
+                     margin-bottom: .35rem; background: var(--fp-ink-3); filter: grayscale(1) contrast(1.05); }
   .fp-ov-plate:hover img, .fp-ov-plate:focus-visible img { outline: 2px solid var(--fp-ink); outline-offset: 1px; }
   .fp-ov-plate .yrs { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--fp-ink-2); font-variant-numeric: lining-nums; }
   .fp-ov-plate .nm { font-family: var(--fp-display); font-size: 1rem; line-height: 1.2; text-decoration: underline;
@@ -481,7 +481,7 @@
   .fp-disc-all { font: inherit; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fp-ink-2); background: none; border: 0; cursor: pointer; padding: .3rem .1rem; }
   #disc-gfp-extra { display: grid; gap: .65rem; min-width: 0; }
   .fp-artprog dl { margin: 0; display: grid; gap: .25rem; font-size: .88rem; }
-  .fp .fp-artgal figure img { filter: none; cursor: zoom-in; } /* art keeps its colors */
+  .fp .fp-artgal figure img { filter: grayscale(1) contrast(1.05); cursor: zoom-in; }
   .fp-artprog dt { font-variant: small-caps; letter-spacing: .03em; }
   .fp-artprog dd { margin: 0 0 .4rem; line-height: 1.45; }
   #tbl-classes td.courses { white-space: pre-line; min-width: 16rem; }
@@ -710,6 +710,17 @@
     <p class="alt">Prefer to post publicly? <a href="https://github.com/weertman/fhl-research-profile/issues/new?template=feedback.yml"
       target="_blank" rel="noopener">Use the form on GitHub</a> (a free GitHub account is needed).</p>
   </dialog>
+
+  <aside class="fp-defbox" id="ai-disclaimer" aria-label="Note on AI authorship and accuracy">
+    <div class="lbl">A note before reading</div>
+    <p>
+      This work was created by AI agents working under search and classification rules set by Willem Lee Weertman and
+      Marjorie Wonham. The reported data—counts, dates, affiliations, and connections—are not necessarily accurate or
+      complete: read this report as Friday Harbor Laboratories as seen by AI given those search rules
+      (<a href="#method">Methods</a>). Feedback from the FHL community is essential to improving the record; use the
+      correction link at the top of the page to report anything that is missing or wrong.
+    </p>
+  </aside>
 
   <p class="fp-lead" id="project">
     This report traces more than a century of work at the University of Washington's Friday Harbor Laboratories (FHL),
@@ -941,15 +952,6 @@
       <span data-source="people_summary" data-field="destination_countries">—</span> countries, and
       <span data-source="people_summary" data-field="still_at_fhl">—</span> are still at FHL (publishing from it in the last three years, or listed in a post on
       its January 2026 People page).</p>
-    <div class="fp-controls fp-find">
-      <div class="fp-combo">
-        <input id="people-q" type="search" placeholder="Find a person in Figs. 11 and 12 and Table I" aria-label="Find a person"
-          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="people-suggest" autocomplete="off">
-        <ul id="people-suggest" class="fp-suggest" role="listbox" aria-label="Matching people" hidden></ul>
-      </div>
-      <span class="cap" id="people-count"></span>
-    </div>
-    <div class="fp-profile" id="people-profile" data-source="profiles" hidden></div>
     <figure class="fp-fig">
       <div class="fp-controls fp-toggle" role="group" aria-label="Map view">
         <button type="button" data-map="from" aria-pressed="true">Came from</button>
@@ -987,6 +989,15 @@
           Hover over a circle for the institution.</p>
       </figcaption>
     </figure>
+    <div class="fp-controls fp-find">
+      <div class="fp-combo">
+        <input id="people-q" type="search" placeholder="Find a person in Figs. 11 and 12 and Table I" aria-label="Find a person"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="people-suggest" autocomplete="off">
+        <ul id="people-suggest" class="fp-suggest" role="listbox" aria-label="Matching people" hidden></ul>
+      </div>
+      <span class="cap" id="people-count"></span>
+    </div>
+    <div class="fp-profile" id="people-profile" data-source="profiles" hidden></div>
     <figure class="fp-fig">
       <div class="fp-controls fp-netctl" role="group" aria-label="What Fig. 11 shows">
         <span class="fp-slider">
@@ -1043,15 +1054,20 @@
       </figcaption>
     </figure>
     <figure class="fp-fig">
+      <div class="fp-controls fp-toggle" role="group" aria-label="Fig. 12 network view">
+        <button type="button" data-netmode="cite" aria-pressed="true">Who cites whom</button>
+        <button type="button" data-netmode="coauthor" aria-pressed="false">Who co-authors with whom</button>
+      </div>
       <div class="fp-legend" id="lg-net"></div>
       <div class="fp-chart" id="ch-net" data-source="people people_links"></div>
       <figcaption>
-        <h3 id="fig-net"><span class="fig">Fig. 12.</span>—Who cites whom: the most prolific FHL core scientists.</h3>
-        <p class="cap">The sixty core scientists with the most FHL-address publications, around the circle in the order they
-          began publishing from FHL (clockwise from the top). A line joins two scientists when the FHL papers of one cite the
-          FHL papers of the other; its weight shows how often. Marker area shows FHL publications, and the fill shows the
-          region the scientist came from. Hover over a name to pick out their links; click it to keep them lit (for example to save
-          the figure), and click again or on empty space to release.</p>
+        <h3 id="fig-net"><span class="fig">Fig. 12.</span>—Who cites whom, and who co-authors with whom: the most prolific FHL core scientists.</h3>
+        <p class="cap">The sixty FHL core scientists with the most FHL-address publications, around the circle in the order they
+          began publishing from FHL (clockwise from the top). Use the toggle above to switch between citations (a line joins two
+          scientists when the FHL papers of one cite the FHL papers of the other; weight shows how often) and co-authorship (a
+          line joins two scientists who co-authored FHL papers together; weight shows shared papers). Marker area shows FHL
+          publications, and the fill shows the region the scientist came from. Hover over a name to pick out their links; click
+          it to keep them lit (for example to save the figure), and click again or on empty space to release.</p>
       </figcaption>
     </figure>
     <div class="fp-fig" id="people-table">
@@ -2982,13 +2998,20 @@
 
   const REGION_FILLS = { 'North America': FILL.solid, Europe: FILL.hatch, 'Asia & Pacific': FILL.dots,
     'Latin America': FILL.cross, Other: FILL.cross, Unknown: FILL.grayl, 'Began at FHL': FILL.open };
-  let mapMode = 'from', mapView = 'world';
+  let mapMode = 'from', mapView = 'world', netMode = 'cite';
   const mapBtns = document.getElementById('ch-map').closest('figure').querySelectorAll('[data-map], [data-view]');
   mapBtns.forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.map) mapMode = b.dataset.map; else mapView = b.dataset.view;
     mapBtns.forEach((x) => x.setAttribute('aria-pressed',
       String(x.dataset.map ? x.dataset.map === mapMode : x.dataset.view === mapView)));
     safely(document.getElementById('ch-map'), drawMap);
+  }));
+  const netModeBtns = document.getElementById('ch-net').closest('figure').querySelectorAll('[data-netmode]');
+  netModeBtns.forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.netmode === netMode) return;
+    netMode = b.dataset.netmode;
+    netModeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.netmode === netMode)));
+    safely(document.getElementById('ch-net'), drawNetwork);
   }));
   // Fig. 11's controls: the evidence a link needs (L1 to L4, each level adding to the ones before), the level of FHL core
   // scientists marked (C1, the default, to C3), and the FHL-tie filter (off unless the reader turns it on). Each change
@@ -4132,12 +4155,15 @@
     const el = document.getElementById('ch-net');
     legend(document.getElementById('lg-net'), Object.entries(REGION_FILLS).filter(([k]) => !['Other', 'Unknown'].includes(k)));
     if (!state(el, ['people', 'people_links'])) return;
+    const prevPinned = citeNet && citeNet.pinned;
+    const isCo = netMode === 'coauthor';
     const people = dash.data('people').data.map((r) => ({ ...r, fhl_works: +r.fhl_works, first: +r.first_fhl_year }))
       .sort((a, b) => b.fhl_works - a.fhl_works).slice(0, 60)
       .sort((a, b) => a.first - b.first || d3.ascending(a.name, b.name));
     const idx = new Map(people.map((p, i) => [p.name, i]));
-    const links = dash.data('people_links').data.map((r) => ({ ...r, citations: +r.citations }))
-      .filter((l) => idx.has(l.source) && idx.has(l.target));
+    const links = dash.data('people_links').data
+      .map((r) => ({ ...r, weight: +(isCo ? (r.coauthored || 0) : (r.citations || 0)) }))
+      .filter((l) => l.weight > 0 && idx.has(l.source) && idx.has(l.target));
     const ph = phone();
     const width = Math.max(260, el.clientWidth), size = ph ? Math.min(width, 520) : Math.max(520, Math.min(width, 860)), drawW = Math.max(width, size);
     const surname = (n) => { const t = String(n).replace(/,? (Jr|Sr|II|III)\.?$/, '').split(' ');
@@ -4155,10 +4181,10 @@
     el.style.overflowX = drawW > width ? 'auto' : '';
     const ang = (i) => (i / people.length) * 2 * Math.PI - Math.PI / 2;
     const at = (i, r = R) => [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
-    const w = d3.scaleSqrt([1, d3.max(links, (l) => l.citations) || 1], [0.5, 4.5]);
-    const lk = svg.append('g').selectAll('path').data(links.sort((a, b) => a.citations - b.citations)).join('path').attr('class', 'net-link')
+    const w = d3.scaleSqrt([1, d3.max(links, (l) => l.weight) || 1], [0.5, 4.5]);
+    const lk = svg.append('g').selectAll('path').data(links.sort((a, b) => a.weight - b.weight)).join('path').attr('class', 'net-link')
       .attr('d', (l) => { const a = at(idx.get(l.source)), b = at(idx.get(l.target)); return `M${a}Q${cx},${cy} ${b}`; })
-      .style('stroke-width', (l) => w(l.citations));
+      .style('stroke-width', (l) => w(l.weight));
     const rr = d3.scaleSqrt([1, d3.max(people, (p) => p.fhl_works)], ph ? [1.5, 4.5] : [2.5, 9]);
     const nodes = svg.append('g').selectAll('g').data(people).join('g').attr('data-key', (p) => p.came_from_region);
     nodes.append('circle').attr('class', 'net-node').attr('cx', (p, i) => at(i)[0]).attr('cy', (p, i) => at(i)[1])
@@ -4178,19 +4204,31 @@
     };
     const clear = () => { lk.attr('class', 'net-link'); lab.classed('off', false).classed('hit', false); nodes.classed('off', false); };
     const byName = new Map(people.map((p) => [p.name, p]));
-    citeNet = { names: people.map((p) => p.name), pinned: null,
+    citeNet = { names: people.map((p) => p.name), pinned: prevPinned && byName.has(prevPinned) ? prevPinned : null,
       focus: (name) => { const p = byName.get(name); if (p) hit(p); }, clear };
     const rest = () => { if (citeNet.pinned) citeNet.focus(citeNet.pinned); else clear(); };
     nodes.on('mousemove', (event, p) => {
       hit(p);
-      const out = d3.sum(links.filter((l) => l.source === p.name), (l) => l.citations), inn = d3.sum(links.filter((l) => l.target === p.name), (l) => l.citations);
+      let relLine;
+      if (isCo) {
+        const mine = links.filter((l) => l.source === p.name || l.target === p.name);
+        const shared = d3.sum(mine, (l) => l.weight);
+        relLine = mine.length
+          ? `Co-authored with ${f(mine.length)} of the others (${f(shared)} shared FHL ${shared === 1 ? 'paper' : 'papers'})`
+          : 'No shared FHL papers with the others shown';
+      } else {
+        const out = d3.sum(links.filter((l) => l.source === p.name), (l) => l.weight);
+        const inn = d3.sum(links.filter((l) => l.target === p.name), (l) => l.weight);
+        relLine = `Cites the others ${f(out)} times; cited by them ${f(inn)} times`;
+      }
       showTip(el, event, p.name, [[null, null, `${f(p.fhl_works)} FHL papers, ${p.first_fhl_year}–${p.last_fhl_year}`],
-        [null, null, `Came from ${p.came_from || 'FHL itself'}`], [null, null, `Cites the others ${f(out)} times; cited by them ${f(inn)} times`]]);
+        [null, null, `Came from ${p.came_from || 'FHL itself'}`], [null, null, relLine]]);
     }).on('mouseleave', () => { rest(); hideTip(el); })
       .on('click', (event, p) => { event.stopPropagation(); citeNet.pinned = citeNet.pinned === p.name ? null : p.name; rest(); })
       .style('cursor', 'pointer');
     svg.on('click', () => { citeNet.pinned = null; rest(); });
-    applyFind(false);
+    if (citeNet.pinned) citeNet.focus(citeNet.pinned);
+    else applyFind(false);
   }
 
 
