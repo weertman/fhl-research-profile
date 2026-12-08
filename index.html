@@ -67,6 +67,7 @@
   .fp-mast .short { width: 4rem; border-top: 1px solid var(--fp-ink); margin: .4rem 0; }
   .fp-mast .byline { font-variant: small-caps; letter-spacing: .06em; font-size: .98rem; margin: -.2rem 0 .6rem; }
   .fp-mast .byline > span { display: block; }
+  .fp-mast .fp-version { font-size: .86rem; font-style: italic; margin: 0 auto .7rem; max-width: 34em; }
 
   /* Opening paragraph with a drop capital */
   .fp .fp-lead { font-size: 1.12rem; line-height: 1.6; max-width: 38em; margin-inline: auto; text-align: justify; hyphens: auto; }
@@ -167,7 +168,7 @@
   .fp-defs .ink { stroke: var(--fp-ink); fill: none; }
   .fp-defs .dot { fill: var(--fp-ink); }
 
-  /* The overviews at the head of the Chronicle and of Science and society: photographs that open each part, over one
+  /* The overviews at the head of the Chronicle, Science and Society: photographs that open each part, over one
      figure on a shared time line */
   .fp-ov { display: grid; gap: 1.1rem; }
   .fp .fp-ov-lead { max-width: 44em; margin-inline: auto; font-size: 1.06rem; text-align: center; text-wrap: balance; }
@@ -185,8 +186,12 @@
   .fp-ov .fp-chart .ev, .fp-ov .fp-chart .dl { cursor: pointer; }
   .fp-ov .fp-chart .lead { fill: none; stroke: var(--fp-ink-2); stroke-width: .8; }
   .fp-ov .credits { font-size: .76rem; }
+  /* Science and Society open on two and three parts: their photographs keep the size of the Chronicle's five, centered */
+  #sci-ov-plates { grid-template-columns: repeat(2, calc((100% - 3.6rem) / 5)); justify-content: center; }
+  #soc-ov-plates { grid-template-columns: repeat(3, calc((100% - 3.6rem) / 5)); justify-content: center; }
   @container (max-width: 560px) {
-    .fp-ov-plates { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto;
+    #sci-ov-plates, #soc-ov-plates { justify-content: start; }
+    .fp-ov-plates, #sci-ov-plates, #soc-ov-plates { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto;
                     scroll-snap-type: x mandatory; padding-bottom: .4rem; }
     .fp-ov-plate { scroll-snap-align: start; }
   }
@@ -250,6 +255,7 @@
 
   /* The people: map, mentoring network and citation network */
   .fp .fp-intro { max-width: 44em; margin-inline: auto; font-size: 1rem; text-align: center; text-wrap: balance; }
+  .fp .fp-intro.fp-census-abstract { max-width: 38em; text-align: justify; hyphens: auto; text-wrap: pretty; }
   .fp-toggle { justify-content: center; }
   .fp-toggle button { font: inherit; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; padding: .3rem .75rem;
                       border: 1px solid var(--fp-ink); border-radius: 0; background: var(--fp-paper); color: var(--fp-ink); cursor: pointer; }
@@ -295,9 +301,22 @@
   .fp-chart .lin-axis .lin-axis-note { font-style: italic; }
   .fp-chart .lin-link { fill: none; stroke: var(--fp-ink); stroke-width: .7; stroke-opacity: .45; }
   .fp-chart .lin-link.inferred { stroke-dasharray: 3 2; }
-  .fp-chart .lin-link.committee { stroke-dasharray: 1 2.5; }
+  .fp-chart .lin-link.committee { stroke-dasharray: 5 2 1 2; }
+  .fp-chart .lin-link.colleague { stroke: var(--fp-ink-2); stroke-width: .45; stroke-opacity: .35; }
+  .fp-chart .lin-link.ack { stroke-dasharray: 1 2; stroke-width: 1; stroke-opacity: .7; }
   .fp-chart .lin-link.on { stroke-opacity: 1; stroke-width: 1.4; }
   .fp-chart .lin-link.off { stroke-opacity: .07; }
+  .fp-chart .lin-link.colleague.on { stroke-width: .9; stroke-opacity: .8; }
+  /* Fig. 11's controls: the evidence slider, the core-scientist level and the FHL-tie filter */
+  .fp-netctl { gap: .55rem 1.4rem; }
+  .fp-netctl label { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+  .fp-netsel, .fp-netchk { display: inline-flex; align-items: center; gap: .5rem; }
+  .fp-netctl select { font-size: .85rem; padding: .25rem .4rem; }
+  .fp-netctl input[type="checkbox"] { flex: none; min-width: 0; width: 1.05rem; height: 1.05rem; margin: 0; padding: 0;
+    accent-color: var(--fp-ink); cursor: pointer; }
+  .fp-netctl input[type="range"]:focus-visible, .fp-netctl input[type="checkbox"]:focus-visible { outline: 2px solid var(--fp-ink); outline-offset: 3px; }
+  .fp-netctl output { min-width: 8.5rem; }
+  #tree-live { font-style: normal; }
   .fp-chart .lin-mark.fhl { fill: var(--fp-ink); }
   .fp-chart .lin-mark.other { fill: var(--fp-paper); stroke: var(--fp-ink); stroke-width: 1; }
   .fp-chart .lin-node.off { opacity: .18; }
@@ -345,7 +364,7 @@
   .fp-chart .net-label.off { fill: var(--fp-ink-3); }
 
   @container (max-width: 34rem) {
-    .fp .fp-lead, .fp-notes p { text-align: left; }
+    .fp .fp-lead, .fp-notes p, .fp .fp-intro.fp-census-abstract { text-align: left; }
     .fp-item .val { font-size: 1.3rem; }
   }
   /* Definition boxes (how a publication gets in; who counts as an FHL core scientist) */
@@ -430,7 +449,7 @@
   .fm-more > .fp-notes { margin-top: .6rem; }
   .fm-lead { font-size: 1.02rem; }
   @media (max-width: 860px) { .fm-push { grid-template-columns: minmax(0, 1fr); } }
-  /* The archive sections of the Science and society tab (discoveries, economics, staff, classes, artists), folded like the minor figures */
+  /* The archive sections of the Science tab (discoveries, classes) and the Society tab (economics, staff, artists), folded like the minor figures */
   .fp-arch { max-width: 60rem; width: 100%; margin: 0 auto; display: grid; gap: .6rem; }
   .fp-arch > .fp-collapse-body { gap: 1rem; }
   .fp-arch h3.fold { font-weight: 400; letter-spacing: .1em; text-transform: uppercase; font-size: .95rem; }
@@ -466,8 +485,21 @@
   .fp-artprog dt { font-variant: small-caps; letter-spacing: .03em; }
   .fp-artprog dd { margin: 0 0 .4rem; line-height: 1.45; }
   #tbl-classes td.courses { white-space: pre-line; min-width: 16rem; }
+  /* the classes' photographs and the courses-over-the-years chart */
+  .fp-cls-photos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .7rem; margin: .5rem 0 .2rem; }
+  .fp-cls-photos figure { margin: 0; }
+  .fp-cls-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid var(--fp-ink-3);
+    filter: grayscale(1) contrast(1.05); background: color-mix(in oklab, var(--fp-ink) 9%, var(--fp-paper)); cursor: zoom-in; }
+  .fp-cls-photos figcaption { font-size: .74rem; line-height: 1.35; margin-top: .25rem; }
+  .fp .fp-cls-credits { font-size: .72rem; margin: 0 0 1rem; }
+  .fp-chart .cs-gap { opacity: .35; }
+  .fp-chart .cs-name { fill: var(--fp-ink); font-style: italic; }
+  .fp-chart .cs-n { font-style: italic; fill: var(--fp-ink-2); }
+  .fp-chart .cs-hit { cursor: pointer; }
+  .fp-chart g.cs:hover .cs-span { fill: var(--fp-ink-3); }
+  @media (max-width: 560px) { .fp-cls-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } }
   #cls-q { flex: 1 1 18rem; font: inherit; padding: .3rem .5rem; border: 1px solid var(--fp-ink); background: var(--fp-paper); color: var(--fp-ink); }
-  /* Tabs and the feedback link under the masthead; the chronicle, science and society, and methods each have a tab */
+  /* Tabs and the feedback link under the masthead; the chronicle, science, society and methods each have a tab */
   .fp-topbar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem 1.4rem; margin-top: .6rem; }
   .fp-tabs { display: flex; border: 1px solid var(--fp-ink); }
   .fp-tabs a { display: flex; align-items: center; justify-content: center; text-align: center; padding: .5rem 1.1rem; font-size: .86rem; text-transform: uppercase; letter-spacing: .12em; color: var(--fp-ink); text-decoration: none; }
@@ -524,6 +556,8 @@
   .fp:not(.tab-chronicle) > #history { display: none; }
   .fp.tab-science > :not(.fp-mast):not(#science):not(.fp-end):not(dialog):not(.fp-defs) { display: none; }
   .fp:not(.tab-science) > #science { display: none; }
+  .fp.tab-society > :not(.fp-mast):not(#society):not(.fp-end):not(dialog):not(.fp-defs) { display: none; }
+  .fp:not(.tab-society) > #society { display: none; }
   .fp.tab-methods > :not(.fp-mast):not(#method):not(.fp-end):not(dialog):not(.fp-defs) { display: none; }
   .fp:not(.tab-methods) > #method { display: none; }
   /* Who writes the papers (under the opening) */
@@ -582,6 +616,11 @@
     .fp-legend svg { margin-top: .12em; }
     .fp-legend .fp-keybtn { padding-block: .2rem; }
     .fp-tabs a { padding: .6rem .55rem; letter-spacing: .05em; }
+    /* five tabs in two rows on phones, three over two, the bar the width of the page */
+    .fp-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; }
+    .fp-tabs a { grid-column: span 2; }
+    .fp-tabs a:nth-child(n+4) { grid-column: span 3; border-top: 1px solid var(--fp-ink); }
+    .fp-tabs a:nth-child(4) { border-left: 0; }
     @media (max-width: 360px) { .fp-tabs a { padding: .55rem .3rem; letter-spacing: .02em; font-size: .74rem; } }
     .fp-defbox dl { grid-template-columns: 1fr; gap: 0 0; }
     .fp-defbox dd { margin-bottom: .35rem; }
@@ -619,13 +658,15 @@
     <div class="sub">The publications and people of the University of Washington's marine station since 1904</div>
     <div class="short" role="presentation"></div>
     <p class="byline"><span>Claude Opus 5.5</span><span>Willem Lee Weertman and Marjorie Wonham</span></p>
+    <p class="fp-version" id="version">Version 1.1 · December 2026. A living document: readers' corrections are folded into numbered versions, listed in <a href="#versions">Table XI</a> (Methods).</p>
     <div class="fp-rule2 flip" role="presentation"></div>
     <div class="fp-topbar">
-      <div class="fp-parts" id="parts-top">The report in four parts</div>
+      <div class="fp-parts" id="parts-top">The report in five parts</div>
       <nav class="fp-tabs" aria-labelledby="parts-top">
         <a href="#top" data-tab="report">The census</a>
         <a href="#history" data-tab="chronicle">Chronicle</a>
-        <a href="#science" data-tab="science">Science and society</a>
+        <a href="#science" data-tab="science">Science</a>
+        <a href="#society" data-tab="society">Society</a>
         <a href="#method" data-tab="methods">Methods</a>
       </nav>
     </div>
@@ -644,7 +685,7 @@
         </select>
       </label>
       <label>Your correction or suggestion
-        <textarea name="what" id="fb-what" required maxlength="5000"></textarea>
+        <textarea name="what" id="fb-what" required maxlength="40000"></textarea>
       </label>
       <label>Where in the report <span class="opt">(optional; filled in with the part you were reading)</span>
         <input name="where" id="fb-where" maxlength="300" autocomplete="off">
@@ -670,24 +711,34 @@
       target="_blank" rel="noopener">Use the form on GitHub</a> (a free GitHub account is needed).</p>
   </dialog>
 
-  <p class="fp-lead" id="takeaway">
-    For more than a century, scientists who came to Friday Harbor have written up what they found there. This report
-    counts that work, including what appeared under the station's earlier names (Table VII, in the Methods tab). Of the papers, books, theses
-    and datasets published since <span data-source="headline" data-field="first_year">—</span>,
-    <b data-source="headline" data-field="verified" class="dash-skeleton">—</b> were verified from the record itself as
-    tied to the station; counting the verified ones at the precision the audit measured and the candidates that could not be read at the share of their tier that named FHL when the paper could be read, the
-    best estimate is about <b data-source="best_estimate" data-field="estimate" class="dash-skeleton">—</b>. They have been
-    cited <b data-source="headline" data-field="verified_citations" class="dash-skeleton">—</b> times. Research papers
-    and other kinds of work are counted apart throughout, because they are different outputs. About
-    <span id="split-research">—</span> research papers a year named the station over 2016–2025: about <span id="split-fhl">—</span>
-    with an FHL core scientist among the authors, and about <span id="split-others">—</span> by visiting
-    researchers, students and other collaborators, much of it written elsewhere. In all, the 173 FHL core scientists identified by address (section IV; 41 of them still publishing from FHL), wherever they were,
-    published about <span id="split-all">—</span> research papers a year over 2016–2025; most of these do not name the station. The sections below show what the work was about, who did it (where they came
-    from, whom they trained and where they went) and where the station appears in each publication; the <a href="#history">Chronicle tab</a> tells
-    the station's history in dated events and images, and the <a href="#science">Science and society tab</a> gives its discoveries, the economic
-    contribution of its activity to the island and the state, and its classes, staff and artists in residence. AI agents
-    assembled the census by searching databases, archives and FHL's own lists. How far to trust it, the
-    methods and the prompts that built it are given in the <a href="#method">Methods tab</a>, and the data are <a href="https://github.com/weertman/fhl-research-profile/tree/main/data" target="_blank" rel="noopener">public</a>.
+  <p class="fp-lead" id="project">
+    This report traces more than a century of work at the University of Washington's Friday Harbor Laboratories (FHL),
+    from 1904 to 2026. It counts the publications that came from the station and identifies the people who wrote them,
+    whom they trained, and where they came from and went. The <a href="#history">Chronicle tab</a> tells the station's
+    history, the <a href="#science">Science tab</a> describes its discoveries and classes, and the
+    <a href="#society">Society tab</a> its staff, artists in residence and economic contribution. AI agents (Claude Opus 5.5) searched databases, archives and FHL's own records and
+    checked each item under rules that Willem Lee Weertman and Marjorie Wonham set and reviewed. Every count, its sources and
+    the prompts that produced it are public: the methods are in the <a href="#method">Methods tab</a> and the data are
+    <a href="https://github.com/weertman/fhl-research-profile/tree/main/data" target="_blank" rel="noopener">public</a>.
+    The record is incomplete, especially for older work (<a href="#counts-caveat">where the counts run low or high</a>).
+    Corrections can be sent with the link at the top of the page; they appear in later versions.
+  </p>
+
+  <p class="fp-intro fp-census-abstract" id="takeaway">
+    Since the station opened in 1904, scientists working there have published what they found in papers, books, theses and
+    datasets. The census gathers that work, including work published under the station's earlier names (Table VII, in the
+    Methods tab). Of the work published since <span data-source="headline" data-field="first_year">—</span>,
+    <b data-source="headline" data-field="verified" class="dash-skeleton">—</b> items were checked against the publication
+    itself and shown to name the station. Allowing for the error rate the audit measured and for candidates that could not be
+    read, the best estimate is about <b data-source="best_estimate" data-field="estimate" class="dash-skeleton">—</b>.
+    Together the verified items have been cited <b data-source="headline" data-field="verified_citations" class="dash-skeleton">—</b> times.
+    Research papers are counted apart from other kinds of work. Over 2016–2025, about <span id="split-research">—</span>
+    research papers a year named the station. About <span id="split-fhl">—</span> of these had an FHL core scientist among
+    the authors, and about <span id="split-others">—</span> came from visiting researchers, students and collaborators. The
+    <span data-source="people_summary" data-field="scientists">—</span> FHL core scientists identified by address (section IV)
+    published about <span id="split-all">—</span> research papers a year over the same period, wherever they worked; most of
+    these do not name the station. The sections below describe the topics of the work, the people who did it and their mentors
+    and students, and where in each publication the station appears.
   </p>
 
 
@@ -706,10 +757,11 @@
       <li><a href="#headline"><span class="num"></span><span class="t">Summary of results</span><span class="dots"></span><span class="refs"></span></a></li>
       <li><a href="#ode"><span class="num"></span><span class="t">Ode to the life of the sea</span><span class="dots"></span><span class="refs"></span></a></li>
       <li><a href="#history"><span class="num">IX.</span><span class="t">Chronicle of the station</span><span class="dots"></span><span class="refs">Separate tab</span></a></li>
-      <li><a href="#science"><span class="num">X.</span><span class="t">Science and society</span><span class="dots"></span><span class="refs">Separate tab</span></a></li>
+      <li><a href="#science"><span class="num">X.</span><span class="t">Science</span><span class="dots"></span><span class="refs">Separate tab</span></a></li>
       <li><a href="#discoveries"><span class="num"></span><span class="t">Discoveries and scientific contributions</span><span class="dots"></span><span class="refs">Fig. 19, Table IV</span></a></li>
+      <li><a href="#society"><span class="num">XI.</span><span class="t">Society</span><span class="dots"></span><span class="refs">Separate tab</span></a></li>
       <li><a href="#economics"><span class="num"></span><span class="t">Economic contribution</span><span class="dots"></span><span class="refs">Figs. 20–23, Tables V–VI</span></a></li>
-      <li><a href="#method"><span class="num">XI.</span><span class="t">Technical methods, in a separate tab</span><span class="dots"></span><span class="refs">Figs. 24–35, Tables VII–X</span></a></li>
+      <li><a href="#method"><span class="num">XII.</span><span class="t">Technical methods, in a separate tab</span><span class="dots"></span><span class="refs">Figs. 24–36, Tables VII–XI</span></a></li>
     </ol>
     <p class="tip">Hover over a chart for values. Hover over an entry in a figure's key to highlight it, or click to keep it
       highlighted. In the downloadable and website copies, every chart except Figs. 26 and 30 can be saved as PNG or SVG.</p>
@@ -779,7 +831,7 @@
           (student and course reports, theses, datasets, meeting abstracts, agency reports, preprints, editorials, book
           reviews and other items) is the light layer on top. Much of the 2011–2014 peak is FHL's course papers,
           deposited in UW ResearchWorks in those years. Dashed rules mark changes in the station's name. Database coverage of
-          older work is thin, and the most recent year is partial.</p>
+          older work is thin, and the most recent year is partial (<a href="#counts-caveat">where the counts run low or high</a>).</p>
       </figcaption>
     </figure>
   </section>
@@ -869,9 +921,17 @@
         publications. Because older papers often carry no address, and many of the station's builders worked there in
         summers, people the archives document before about 1985 as director or resident investigator, or as teaching or
         doing research at the station in at least two seasons, also count as <i>historical</i> FHL core scientists
-        (<span id="n-historical">—</span>; marked "Historical" in Table I). Visitors who only thank FHL in their papers are
+        (<span id="n-historical">—</span>; marked "Historical" in Table I). So do scientists whose time at FHL began before
+        <span class="core-cutoff">the era cutoff</span> and whom the station's records place in a research or teaching role: in staff or course records in at least
+        three years, or named in the station's Chronicle with a sourced role (<span id="n-records">—</span>; Table I gives
+        their roles and years). Together these make the default level (C1), <span id="n-core">—</span> people, the group in Table I
+        and in Fig. 11 as first shown. Fig. 11 can show two wider levels: C2 adds people who name FHL
+        as where their work was done on at least five papers in at least three different years, checked against a role at FHL
+        (<span id="n-core2">—</span> people in all), and C3 adds people the records place at FHL from <span class="core-cutoff">the era cutoff</span> on
+        (<span id="n-core3">—</span> in all). Visitors who only thank FHL in their papers are
         not counted, though many appear in Fig. 11 and in the census. The term names a tie to the station, not a ranking: some
-        eminent scientists whose work at FHL is in the census, such as Joseph Connell and Paul Dayton, fall outside the group.</p>
+        eminent scientists whose work at FHL is in the census, such as Paul Dayton, fall outside the group. The rules, with
+        the counts for each route and level, are under <a href="#evidence-levels">Evidence levels</a> in section XII.</p>
     </aside>
     <p class="fp-intro"><span data-source="people_summary" data-field="scientists">—</span> of the FHL core scientists are identified by address: they give FHL as their
       address on at least three verified publications. <span data-source="people_summary" data-field="from_north_america">—</span>
@@ -879,7 +939,8 @@
       Europe and <span data-source="people_summary" data-field="from_asia_pacific">—</span> from Asia and the Pacific;
       <span data-source="people_summary" data-field="moved_on">—</span> have since moved on, to institutions in
       <span data-source="people_summary" data-field="destination_countries">—</span> countries, and
-      <span data-source="people_summary" data-field="still_at_fhl">—</span> are still publishing from FHL.</p>
+      <span data-source="people_summary" data-field="still_at_fhl">—</span> are still at FHL (publishing from it in the last three years, or listed in a post on
+      its January 2026 People page).</p>
     <div class="fp-controls fp-find">
       <div class="fp-combo">
         <input id="people-q" type="search" placeholder="Find a person in Figs. 11 and 12 and Table I" aria-label="Find a person"
@@ -921,31 +982,59 @@
       <figcaption>
         <h3 id="fig-coauthors"><span class="fig">Fig. 10.</span>—FHL's co-authors around the world.</h3>
         <p class="cap">Every institution whose researchers co-authored a verified FHL publication and that OpenAlex places on
-          the map, sized by the number of such publications; lines are great circles to Friday Harbor. <span id="co-summary"></span> From the OpenAlex records of
+          the map, sized by the number of such publications (verified publications, news items left out); lines are great circles to Friday Harbor. <span id="co-summary"></span> From the OpenAlex records of
           the publications that have them (about half; most of the rest are older papers, student reports and datasets).
           Hover over a circle for the institution.</p>
       </figcaption>
     </figure>
     <figure class="fp-fig">
-      <div class="fp-controls fp-toggle" role="group" aria-label="Which links to show">
-        <button type="button" data-links="all" aria-pressed="true">Documented and inferred</button>
-        <button type="button" data-links="documented" aria-pressed="false">Documented only</button>
+      <div class="fp-controls fp-netctl" role="group" aria-label="What Fig. 11 shows">
+        <span class="fp-slider">
+          <label for="net-level">Links</label>
+          <input type="range" id="net-level" min="1" max="4" step="1" value="1" aria-valuetext="L1, documented">
+          <output id="net-level-out" for="net-level">L1 · documented</output>
+        </span>
+        <span class="fp-netsel">
+          <label for="net-core">Core scientists</label>
+          <select id="net-core">
+            <option value="1" selected>C1 · default</option>
+            <option value="2">C2 · adds research site</option>
+            <option value="3" id="net-core-3">C3 · adds later records</option>
+          </select>
+        </span>
+        <span class="fp-netchk">
+          <input type="checkbox" id="net-tie">
+          <label for="net-tie">Only links with an FHL tie</label>
+        </span>
       </div>
       <div class="fp-legend" id="lg-tree"></div>
       <div class="fp-chart" id="ch-tree" data-source="lineage lineage_people"></div>
       <div class="fp-chart" id="ch-tree-staff" data-source="staff lineage_people people"></div>
       <figcaption>
         <h3 id="fig-tree"><span class="fig">Fig. 11.</span>—Researchers and their students, postdocs and technicians: the mentoring network.</h3>
-        <p class="cap">Each mark is a scientist, placed left to right by the year their career began, so every line runs
+        <p class="cap"><span id="tree-live" aria-live="polite"></span> Each mark is a scientist, placed left to right by the year their career began, so every line runs
           forward in time from a teacher to a student. Lineages that share people join up, and connected people sit
-          near each other. Solid lines are documented: UW thesis records, Wikidata's doctoral-advisor statements (which reach
-          back several academic generations), lab and team pages, and mentors first inferred from co-authorship and then
-          confirmed in public records. Dashed lines are mentors inferred from co-authorship that could not be confirmed: a
+          near each other. The <i>Links</i> slider adds evidence levels in turn. L1, the default, is documented links, drawn
+          solid: UW thesis records, Wikidata's doctoral-advisor statements (which reach
+          back several academic generations), lab and team pages, mentors first inferred from co-authorship and then
+          confirmed in public records, and links that readers reported about themselves or colleagues; graduate committees
+          are drawn dash-dot. L2 adds mentors inferred from co-authorship that could not be confirmed, drawn dashed: a
           scientist who is last author on at least two of a younger colleague's first-author FHL papers, early in that
-          colleague's career (rules and checks in section XI). Mark size shows the number of students. Hover over
+          colleague's career. L3 adds colleagues, thin gray lines between people in the
+          network who share at least two distinct FHL works (datasets, abstracts, student reports and preprints of published
+          papers left out). L4 adds help acknowledged in a paper or thesis, drawn dotted. A student
+          counts once for each graduate advisor, postdoc supervisor or research mentor among the links shown, at L1 or L2;
+          lab team members (technicians and staff), course ties, committees, colleagues and acknowledged help are drawn but
+          not counted. <i>Only links with an FHL tie</i> keeps a link when the student has an FHL paper in the census or is an
+          FHL core scientist, or when the evidence places the link at FHL (a course page, or a source that names FHL);
+          colleague pairs always pass it, since their shared FHL works are themselves a tie to the station. The rules for
+          each level and their checks are under <a href="#evidence-levels">Evidence levels</a> in section XII.
+          Mark size shows the number of students. FHL core scientists at the level chosen (C1, the default level, as in
+          Table I; C2 and C3 as in the definition above) are drawn as black squares with their names in bold; hover over
+          one to read why they count. Hover over
           a mark, click it to keep it lit, or use "Find a person", to follow a lineage back through teachers and forward through
           students. When no one is selected, click a part of the key to highlight it. The network is a sample and far from
-          complete. Set apart below it are the technicians and staff in the staff archive of section X (boat crews,
+          complete. Set apart below it are the technicians and staff in the staff archive of section XI (boat crews,
           facilities, dining, office, library and research support) who have no documented link to any FHL core scientist. They
           are shown as a group, not on the time axis: about two in five are dated only by a staff list that happens to
           survive from the station's website, most of them from 2000 or 2006, so their first year says more about the records than about
@@ -967,14 +1056,16 @@
     </figure>
     <div class="fp-fig" id="people-table">
       <h3 id="tab-people"><span class="fig">Table I.</span>—FHL core scientists, where they came from and where they went.</h3>
-      <p class="cap">FHL core scientists (see the definition above), most prolific first. <i>FHL papers</i>: publications giving
-        FHL as an author's address. <i>By kind</i>: all their verified FHL publications, including those that name FHL
-        only in the text ("other" is mostly conference abstracts, reports and preprints). <i>First</i> and
-        <i>last</i>: the years of their first and last FHL-address publications. <i>Now</i>: still publishing from FHL, the
+      <p class="cap">FHL core scientists at the default level (C1; see the definition above), most prolific first:
+        <span id="tbl-people-n">—</span>. <i>FHL papers</i>: publications on which
+        they themselves give FHL as their address, from their OpenAlex author record (October 2026). <i>By kind</i>: all their verified FHL publications, including those that name FHL
+        only in the text ("other" is mostly conference abstracts, reports and preprints), so it is often larger than <i>FHL papers</i>. <i>First</i> and
+        <i>last</i>: the years of their first and last FHL-address publications. <i>Now</i>: still at FHL (publishing from it in the last three years, or listed in a post on its January 2026 People page), the
         institution where they published most after leaving, no later record, or the year of death where a public source
         gives it. Career points come from OpenAlex author records, which occasionally merge or split people with similar
-        names. For historical FHL core scientists, <i>Now</i> gives the years of their documented roles at the station; their
-        roles and sources are on their card. Use "Find a person" above to open a card or search the list.</p>
+        names; readers' corrections override them where given (<a href="#versions">Table XI</a>). For historical FHL core scientists and those counted from the station's records, <i>Now</i> gives the years of their
+        documented roles at the station, after their status (historical, at FHL or no later record); their roles and
+        sources are on their card. Use "Find a person" above to open a card or search the list.</p>
       <div class="fp-table-wrap">
         <table id="tbl-people" data-source="people" data-row-key="person_id">
           <thead><tr><th data-field="name">Name</th><th data-field="fhl_works" class="num">FHL papers</th>
@@ -1051,7 +1142,7 @@
       <figcaption>
         <h3 id="fig-news"><span class="fig">Fig. 18.</span>—News items about FHL research and about FHL as an institution.</h3>
         <p class="cap">Found mainly by searching news sites, UW News, FHL's own news pages, historic newspapers and the web, and
-          judged by AI agents (section XI). Each outlet's copy of a story counts as an item. The 41 items from Chronicling
+          judged by AI agents (section XII). Each outlet's copy of a story counts as an item. The 41 items from Chronicling
           America (1909–1947) are whole newspaper pages that mention the station. The 5 of the
           <span data-source="headline" data-field="news_items">—</span> news items that have no year are left out. In
           2016–2025 about two in five items are FHL's own posts and columns. This is a sample, not a census, and most online
@@ -1075,6 +1166,14 @@
         <select id="pub-tier" aria-label="Evidence tier">
           <option value="">All tiers</option><option>Verified</option><option>Listed by FHL</option><option>Probable</option>
         </select>
+        <select id="pub-level" aria-label="Evidence level">
+          <option value="">Default levels (P1–P3, Listed)</option>
+          <option value="P1">P1 · Author address</option>
+          <option value="P2">P2 · Main text / site</option>
+          <option value="P3">P3 · Acknowledgments</option>
+          <option value="Listed">Listed by FHL</option>
+          <option value="P4">P4 · Place name only (outside default)</option>
+        </select>
         <select id="pub-topic" aria-label="Research topic"><option value="">All topics</option></select>
         <span class="cap" id="pub-count"></span>
       </div>
@@ -1082,7 +1181,7 @@
         <table id="tbl-pubs" data-source="publications" data-row-key="record_id">
           <thead><tr><th data-field="year" class="num">Year</th><th data-field="title">Title</th><th data-field="authors">Authors</th>
             <th data-field="venue">Venue</th><th data-field="publication_type">Type</th><th data-field="research_topic">Topic</th>
-            <th data-field="evidence_tier">Tier</th><th data-field="why">Why</th><th data-field="citations" class="num">Citations</th></tr></thead>
+            <th data-field="evidence_tier">Tier</th><th data-field="evidence_level">Level</th><th data-field="why">Why</th><th data-field="citations" class="num">Citations</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -1138,37 +1237,33 @@
     </div>
     <div class="fp-history" id="history-timeline" data-source="history_events history_images history_eras"></div>
     <p class="cap fp-narrow">AI agents extracted the events from these sources; further agents merged them into one timeline and
-      fact-checked them against the sources (section XI). Each event lists its sources. Captions were written from each image's
+      fact-checked them against the sources (section XII). Each event lists its sources. Captions were written from each image's
       catalog record and what it shows, then checked by a second agent. Images that illustrate no single event are set as
       plates at the head of their era. Dates marked "about" are uncertain.</p>
   </section>
 
   <section class="fp-section" id="science">
-    <h2><span class="num">X.</span> Science and society</h2>
+    <h2><span class="num">X.</span> Science</h2>
     <div class="fp-ov" id="sci-overview">
-      <p class="fp-ov-lead">What the station has given beyond its publications, in five parts: the discoveries made there or by
-        people based there, the economic contribution of its activity to the island and the state, the classes taught there, the
-        directors and staff who ran it, and the artists and writers in residence. The figure sets them on one time line; each
-        photograph opens its part.</p>
+      <p class="fp-ov-lead">What the station has given to science beyond its publications, in two parts: the discoveries made
+        there or by people based there, and the classes taught there. The figure sets them on one time line; each photograph
+        opens its part. The station's staff, its artists in residence and its economic contribution are in the
+        <a href="#society">Society tab</a>.</p>
       <figure class="fp-fig">
         <div class="fp-ov-plates" id="sci-ov-plates" data-source="history_images art_images"></div>
-        <div class="fp-chart" id="ch-sci-ov" data-source="discoveries classes staff artists econ_capital_timeline"></div>
+        <div class="fp-chart" id="ch-sci-ov" data-source="discoveries classes"></div>
         <div class="fp-legend" id="lg-sci-ov"></div>
         <figcaption>
-          <h3 id="fig-sci-ov">Science and society at a glance.—Discoveries, classes, faculty, artists and capital on one time line, 1904–today.</h3>
+          <h3 id="fig-sci-ov">Science at a glance.—Discoveries and classes on one time line, 1904–today.</h3>
           <p class="cap">Each line in the top row is one discovery, drawn over the years of its work and marked by FHL's part in
-            it (key). Below, on the same time line: courses taught a year; directors, resident faculty and staff scientists in post (a post with no documented end year is counted only in its first year); artists and
-            writers in residence; and money put into buildings, docks, land, vessels and instruments, in 2024 dollars (Fig. 23).
-            The economic contribution of the station's activity, about <span data-source="econ_facts" data-field="display"
-            data-where="fact=wa_output">—</span> of output a year in Washington, is modeled for one typical year and is shown in
-            its own part (Fig. 20). Point to a mark for details; click a discovery to open it.</p>
+            it (key). Below, on the same time line: courses taught a year. Point to a mark for details; click a discovery to open
+            it.</p>
           <p class="cap credits" id="sci-ov-credits"></p>
         </figcaption>
       </figure>
     </div>
-    <p class="cap fp-narrow">The discoveries and the lists of classes, staff and artists in residence come from public records
-      gathered by AI agents and checked by others, the discoveries entry by entry and the lists by sample; the economic contribution is estimated from public sources. How each was assembled
-      is in the Methods tab.</p>
+    <p class="cap fp-narrow">The discoveries and the list of classes come from public records gathered by AI agents and checked
+      by others, the discoveries entry by entry and the classes by sample. How each was assembled is in the Methods tab.</p>
     <div class="fp-arch" data-collapsible id="discoveries">
       <h3 class="fold">Discoveries and scientific contributions</h3>
       <div class="fp-notes">
@@ -1206,6 +1301,77 @@
     </div>
       </div>
     </div>
+    <div class="fp-arch" data-collapsible id="arch-classes">
+      <h3 class="fold">Classes at the station <span class="cnt" id="n-classes"></span></h3>
+      <div class="fp-cls-photos" id="cls-photos" data-source="history_images history_events"></div>
+      <p class="cap fp-cls-credits" id="cls-photos-credits"></p>
+      <figure class="fp-fig">
+        <div class="fp-chart" id="ch-classes" data-source="classes"></div>
+        <figcaption>
+          <h3 id="fig-classes">Classes taught at the station.—Courses a year.</h3>
+          <p class="cap">From summer-session announcements, the Regents' minutes, UW time schedules and catalogs, FHL's
+            archived course pages and newsletters, and readers' reports (dated in the Sources column). Students are named only where the sources list them as teaching, station or
+            research assistants; the reports students deposited in UW ResearchWorks are counted per course, not named. Years with no bar are gaps in the sources, not years without
+            classes.</p>
+        </figcaption>
+      </figure>
+      <figure class="fp-fig">
+        <div class="fp-chart" id="ch-course-topics" data-source="course_topics"></div>
+        <figcaption>
+          <h3 id="fig-course-topics">What the classes taught.—Courses a decade, by topic.</h3>
+          <p class="cap">Each course is counted once for each term it was taught. AI agents assigned topics from the course titles,
+            following a written list of topics; another agent reviewed them for consistency (section XII). Panels run from
+            topics taught mostly early to those taught mostly recently (by the average decade of their share); all share one
+            scale. "Other or not named" holds entries whose courses were not named.</p>
+        </figcaption>
+      </figure>
+      <figure class="fp-fig">
+        <div class="fp-legend" id="lg-course-spans"></div>
+        <div class="fp-chart tall" id="ch-course-spans" data-source="course_spans classes course_topics"></div>
+        <figcaption>
+          <h3 id="fig-course-spans">Courses over the years.—Each course taught in two or more years, from its first to its last year, by topic.</h3>
+          <p class="cap">Each bar is one course, drawn from the first to the last year it was taught; the dark segments are the years it
+            was taught, so a course given every other year shows as a row of short segments. Topics run in the order of the panels
+            above. Names a course went by over the years (Algology, Marine Phycology and Marine Algae, for example) are joined by
+            a hand-made list of variants, and each course takes the topic given most often to its entries (section XII). A gap between segments
+            may be a gap in the sources rather than a year without the course: the sources for 1985–1997 list few courses, and
+            hatched columns mark years with no class records at all. <span id="cs-n-multi">—</span> of the <span id="cs-n-all">—</span>
+            courses were taught in two or more years and are drawn; the other <span id="cs-n-single">—</span>, each taught in one
+            year, are in the table below. The longest-running courses are named on the chart. Hover over a bar for its years and
+            instructors, and click it to list its terms in the table.</p>
+        </figcaption>
+      </figure>
+      <div class="fp-controls"><input type="search" id="cls-q" placeholder="Search courses, instructors or teaching assistants" aria-label="Search classes">
+        <span class="cap" id="cls-count"></span></div>
+      <div class="fp-scroll"><table id="tbl-classes" class="ruled" data-source="classes">
+        <thead><tr><th class="num">Year</th><th>Term</th><th>Course</th><th>Instructors</th><th>Teaching assistants</th><th class="num">Reports</th><th>Sources</th></tr></thead><tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="fp-section" id="society">
+    <h2><span class="num">XI.</span> Society</h2>
+    <div class="fp-ov" id="soc-overview">
+      <p class="fp-ov-lead">What the station has given beyond its science, in three parts: the economic contribution of its
+        activity to the island and the state, the directors and staff who ran it, and the artists and writers in residence. The
+        figure sets them on one time line; each photograph opens its part.</p>
+      <figure class="fp-fig">
+        <div class="fp-ov-plates" id="soc-ov-plates" data-source="history_images art_images"></div>
+        <div class="fp-chart" id="ch-soc-ov" data-source="staff artists econ_capital_timeline"></div>
+        <figcaption>
+          <h3 id="fig-soc-ov">Society at a glance.—Faculty, artists and capital on one time line, 1904–today.</h3>
+          <p class="cap">On one time line: directors, resident faculty and staff scientists in post (a post held in January 2026, when the FHL People page listed its holder, counts in every year from its start to 2026; a post with no documented end year counts only in its first year); artists and
+            writers in residence; and money put into buildings, docks, land, vessels and instruments, in 2024 dollars (Fig. 23).
+            The economic contribution of the station's activity, about <span data-source="econ_facts" data-field="display"
+            data-where="fact=wa_output">—</span> of output a year in Washington, is modeled for one typical year and is shown in
+            its own part (Fig. 20). Point to a mark for details.</p>
+          <p class="cap credits" id="soc-ov-credits"></p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="cap fp-narrow">The lists of staff and artists in residence come from public records gathered by AI agents and
+      checked by others by sample; the economic contribution is estimated from public sources. How each was assembled is in
+      the Methods tab.</p>
     <div class="fp-arch" data-collapsible id="economics">
       <h3 class="fold">Economic contribution</h3>
       <div class="fp-notes">
@@ -1381,7 +1547,7 @@
     <div class="fp-notes">
       <p>The estimate of <span data-source="econ_facts" data-field="display" data-where="fact=wa_output">—</span> counts spending and the jobs it supports. It leaves out what the
         station teaches and what its science does: the education of students, the careers that follow and the discoveries described
-        above. No dollar value is assigned to these. Public sources support the counts here. Each has its own
+        in the <a href="#discoveries">Science tab</a>. No dollar value is assigned to these. Public sources support the counts here. Each has its own
         definition, so they do not add up to a total.</p>
     </div>
     <div id="beyond-list" data-source="beyond_spending"></div>
@@ -1390,34 +1556,6 @@
         season for courses, is not on the university's public time schedule), individual people as opposed to registrations, or
         what became of most former students. The counts from newsletters, proposals and grant reports are the station's own or a grant holder's, with no outside audit. The census, class list and mentoring counts are this report's own, as the Methods tab describes.</p>
     </div>
-    </div>
-    <div class="fp-arch" data-collapsible id="arch-classes">
-      <h3 class="fold">Classes at the station <span class="cnt" id="n-classes"></span></h3>
-      <figure class="fp-fig">
-        <div class="fp-chart" id="ch-classes" data-source="classes"></div>
-        <figcaption>
-          <h3 id="fig-classes">Classes taught at the station.—Courses a year.</h3>
-          <p class="cap">From summer-session announcements, the Regents' minutes, UW time schedules and catalogs, FHL's
-            archived course pages and newsletters. Students are named only where the sources list them as teaching, station or
-            research assistants; the reports students deposited in UW ResearchWorks are counted per course, not named. Years with no bar are gaps in the sources, not years without
-            classes.</p>
-        </figcaption>
-      </figure>
-      <figure class="fp-fig">
-        <div class="fp-chart" id="ch-course-topics" data-source="course_topics"></div>
-        <figcaption>
-          <h3 id="fig-course-topics">What the classes taught.—Courses a decade, by topic.</h3>
-          <p class="cap">Each course is counted once for each term it was taught. AI agents assigned topics from the course titles,
-            following a written list of topics; another agent reviewed them for consistency (section XI). Panels run from
-            topics taught mostly early to those taught mostly recently (by the average decade of their share); all share one
-            scale. "Other or not named" holds entries whose courses were not named.</p>
-        </figcaption>
-      </figure>
-      <div class="fp-controls"><input type="search" id="cls-q" placeholder="Search courses, instructors or teaching assistants" aria-label="Search classes">
-        <span class="cap" id="cls-count"></span></div>
-      <div class="fp-scroll"><table id="tbl-classes" class="ruled" data-source="classes">
-        <thead><tr><th class="num">Year</th><th>Term</th><th>Course</th><th>Instructors</th><th>Teaching assistants</th><th class="num">Reports</th><th>Sources</th></tr></thead><tbody></tbody>
-      </table></div>
     </div>
     <div class="fp-arch" data-collapsible id="arch-staff">
       <h3 class="fold">Directors and staff through time <span class="cnt" id="n-staff"></span></h3>
@@ -1428,8 +1566,10 @@
           <h3 id="fig-staff">Directors and faculty in residence.—Years in post.</h3>
           <p class="cap">Directors, associate and assistant directors, resident faculty and staff scientists, from the
             Regents' minutes, UW catalogs and yearbooks, FHL's newsletters and archived web pages, and the centennial
-            timeline. A bar with an open end has no documented end year. Every post, support staff included, is in the
-            table below, with its sources.</p>
+            timeline. A bar that runs to 2026 is a post held in January 2026, when the FHL People page listed its holder;
+            in the table such a post reads "since" its first year. A bar with an open end, and "?" in the table, mark a post
+            with no documented end year. Every post, support staff included, is in the table below, with its sources; for a post
+            that a reader reported, the sources give the report and its date.</p>
         </figcaption>
       </figure>
       <div class="fp-scroll"><table id="tbl-staff" class="ruled" data-source="staff">
@@ -1465,7 +1605,7 @@
   </section>
 
   <section class="fp-section" id="method">
-    <h2><span class="num">XI.</span> Technical methods</h2>
+    <h2><span class="num">XII.</span> Technical methods</h2>
     <figure class="fp-fig fm-fig" id="cartoon">
       <div class="fp-chart fm-chart fm-cartoon" id="ch-cartoon" data-source="methods_facts ai_workflows agents"></div>
       <figcaption>
@@ -1655,6 +1795,12 @@
     </figure>
     <h3 class="fp-subhead" id="reliability">How far to trust the report</h3>
     <div class="fp-notes">
+      <p id="counts-caveat"><span class="runin">Where the counts run low or high.</span>—Counts run low when a paper credits FHL
+        only in its acknowledgments and the text could not be read, when authors give their home institution's address rather
+        than FHL's, and when a paper sits behind a paywall or a bot check. Older work is undercounted most, because few records from
+        before about 1970 carry address metadata: fewer than one in five candidate records, against about half from 1970 to 2009 and three in four since 2010. Counts of students run high where a lab page or CV lists everyone who
+        passed through the lab (technicians, interns and visitors as well as advisees). Readers' corrections reduce both
+        errors, and each version folds them in (Table XI).</p>
       <p><span class="runin">Evidence tiers.</span>—<i>Verified</i>: FHL was seen in the record (an author address, a passage
         of text, the station's own series, or dataset metadata). <i>Probable</i>: a full-text index names the lab, but the
         passage could not be read, usually because the publisher's site blocked automated reading (a bot check) and
@@ -1715,7 +1861,10 @@
         set aside because their only source was an FHL newsletter. AI agents reviewed these one by one (the “hand review” of Fig. 28): one agent looked up each of the eleven, a second re-opened every source and a critic looked for what they missed.
         Four name FHL and are Verified, one of them (Vadas 1977) on search excerpts of its 1982 reprint rather than a full reading. Six are closed, so they are Probable on later sources. One, read in full, does not name FHL and
         is excluded, like the other papers cited only in an FHL newsletter that were read and do not name it. Pamatmat 1965, which the searches had placed at Probable, was read in full and is Verified. These papers are outside the audit sample. The years of twelve papers that later checks found wrong were corrected from the printed article or its Crossref, Europe PMC or PubMed record: six of seven doubtful years tested in this review, and six found in the review of the network's people, which also corrected the authors of nine records (three papers by L. D. Partridge had carried a namesake's name), each change checked by a second agent. A 1970 PhD thesis, a scan
-        no search could read, turned up in the re-check below; it names FHL and is Verified.</p>
+        no search could read, turned up in the re-check below; it names FHL and is Verified. Papers that readers report as
+        missing go through the same review; <span data-source="methods_facts" data-field="value" data-where="fact=reader_added">—</span>
+        entered the census this way, bringing the records entered by hand review to <span data-source="methods_facts" data-field="value" data-where="fact=hand_added">—</span>.
+        A paper whose FHL tie rests only on its author's report, because no readable copy shows it, is counted as Probable.</p>
       <p><span class="runin">Records on FHL pages and CVs.</span>—A written rule set aside <span data-source="methods_facts" data-field="value" data-where="fact=recheck_records">—</span> records found only on an FHL web
         page, a researcher's CV linked from FHL or an FHL newsletter, since a CV holds work done elsewhere and a newsletter cites other
         people's papers. AI agents tried to open each one, a second time where no second agent had tested the first try. A second agent re-opened every
@@ -1786,8 +1935,8 @@
         the census one of 13 research topics, an optional second topic and one of 13 organism groups, working from its
         title, journal and, for
         <span data-source="methods_facts" data-field="value" data-where="fact=topic_with_abstract">—</span> of them, an
-        abstract; the census as published holds <span data-source="headline" data-field="publications">—</span>, all but 3
-        with a topic (the 3 items that the review of the news on 20 November found to be publications rather than news have none). They
+        abstract; the census as published holds <span data-source="headline" data-field="publications">—</span>, all but 5
+        with a topic (3 items from the review of the news on 20 November and 2 from the candidate re-screen have none). They
         followed a written guide with definitions, rules for borderline cases and worked examples. The publications were
         shuffled into random batches, so that each batch's mix of topics could be checked against the whole. A separate
         agent labeled a random sample of
@@ -1829,8 +1978,10 @@
         sources, and a third applied the corrections. Directors and resident investigators count, and so do those who taught
         or did research there in at least two documented seasons; people documented for a single season appear in the record
         of classes instead. They are marked "Historical" in Table I; their roles and sources are on their card (Find a
-        person).</p>
-      <p><span class="runin">People.</span>—FHL core scientists identified by address are the authors who list FHL, or the station under an earlier
+        person). How they and the other routes make up the levels C1 to C3 is under <a href="#evidence-levels">Evidence
+        levels</a> below.</p>
+      <p><span class="runin">People.</span>—FHL core scientists identified by address (route A of the
+        <a href="#evidence-levels">evidence levels</a> below) are the authors who list FHL, or the station under an earlier
         name, as their address on at least three verified publications, identified through OpenAlex's author records. The
         mentoring network (Fig. 11) joins them to their students and teachers through UW thesis records, Wikidata, lab rosters
         and CVs read by AI agents and re-checked entry by entry, graduate and undergraduate thesis committees, fact-checked profiles, course records and other public records read by AI agents, and mentors
@@ -1847,7 +1998,7 @@
         each, OpenAlex's history of the institutions on their papers gives where they came from (the earliest institution
         with a paper before or in their first FHL year) and where they went (the institution with papers in the most years
         after their last FHL paper, counting only institutions with at least two such years); those still publishing from
-        FHL in the last three years count as still at FHL. The regions in section IV and Fig. 12 group the countries of the institutions the scientists came from: North America (the United States and Canada), Europe, Asia and the Pacific, and Latin America (Mexico included); those with no institution other than FHL on a paper before or in their first FHL year count as having begun at FHL. Citation links count, from OpenAlex reference lists, how often
+        FHL in the last three years, and those listed in a post on the January 2026 FHL People page, count as still at FHL. The regions in section IV and Fig. 12 group the countries of the institutions the scientists came from: North America (the United States and Canada), Europe, Asia and the Pacific, and Latin America (Mexico included); those with no institution other than FHL on a paper before or in their first FHL year count as having begun at FHL. Citation links count, from OpenAlex reference lists, how often
         the FHL papers of one FHL core scientist cite another's. Advisor-student links come from UW thesis records,
         which name the advisor, and from Wikidata's doctoral-advisor and doctoral-student statements. People were matched to
         Wikidata by ORCID or by Wikidata's own links to the station, and advisors were followed up to five generations back;
@@ -1902,10 +2053,21 @@
       <figcaption>
         <h3 id="fig-linksrc"><span class="fig">Fig. 34.</span>—Where the links of the mentoring network come from.</h3>
         <p class="cap">Links in Fig. 11 by the source that documents them. <span data-fm="links-agent">—</span> of the <span data-fm="links-all">—</span> were found by
-          AI agents reading lab rosters, CVs, committee lists, course records, profiles and other public records (runs 9 to 12, 55 and 61 to 63; Fig. 26), each re-checked; the rest come from UW thesis records, Wikidata and the co-authorship rule; agents checked that rule's links one by one (Fig. 31). A
+          AI agents reading lab rosters, CVs, committee lists, course records, profiles and other public records (runs 9 to 12, 55 and 61 to 63; Fig. 26), each re-checked; the rest come from UW thesis records, Wikidata, the co-authorship rule and readers' corrections (credited as reported by the person or by a colleague); agents checked the co-authorship rule's links one by one (Fig. 31). A
           pair documented by more than one source is counted once, under the source that documented it first.</p>
       </figcaption>
     </figure>
+    <h3 class="fp-subhead" id="evidence-levels">Evidence levels: papers, links and people</h3>
+    <div class="fp-notes" id="fm-scales"></div>
+    <figure class="fp-fig fm-fig">
+      <div class="fp-chart" id="ch-cutoff" data-source="era_cutoff"></div>
+      <figcaption>
+        <h3 id="fig-cutoff"><span class="fig">Fig. 35.</span>—Where the address rule stops finding FHL scientists.</h3>
+        <p class="cap" data-fm="cutoff-cap"></p>
+        <div class="fp-legend" id="lg-cutoff"></div>
+      </figcaption>
+    </figure>
+    <h3 class="fp-subhead" id="history-sources">History, discoveries and files</h3>
     <div class="fp-notes">
       <p><span class="runin">The chronicle.</span>—The events and images of section IX come from public sources (Chronicling
         America newspaper pages, FHL's newsletters and web pages read from Internet Archive copies, the Historical Centennial
@@ -1965,8 +2127,14 @@
         them all for consistency, changing <span data-source="methods_facts" data-field="value" data-where="fact=course_review_changes">—</span>. A single AI agent assigned the artists'
         kinds of work from a fixed list and the archive's descriptions, without a separate review. The gallery shows
         FHL's photographs of artists at work in its studio (<span data-source="methods_facts" data-field="value" data-where="fact=art_images">—</span> shown), used with FHL's permission;
-        images of the finished works are the artists' own and are not reproduced here without their permission.</p>
-      <p><span class="runin">Overview figures.</span>—The unnumbered figures at the head of sections IX and X draw only on data shown elsewhere in the report. The first sets the chronicle's eras under the station's names, its events (turning points filled) and the verified publications a year, news items left out, on one time line. The second draws each discovery from the first to the last year of its work given in its entry, marked by FHL's part in it, and below it, year by year: the courses in the class list, leaving out entries marked cancelled, probably not held or without formal classes; the directors, associate and assistant directors, resident faculty, research faculty and staff scientists of the staff list in post; the artists and writers in residence; and the projects and gifts of Fig. 23 from 1913 on, in 2024 dollars. Their photographs come from the chronicle and from FHL's photographs of artists at work.</p>
+        images of the finished works are the artists' own and are not reproduced here without their permission. For the figure of
+        courses over the years, each term's entries were split into single courses where one entry listed several, and each title
+        was reduced to a key (notes, brackets, parentheses and program prefixes cut). A hand-made list joins the names a course
+        went by, for 67 courses (a name that two unrelated courses shared is assigned by year), and sets aside 14 entries that
+        are not courses, such as program listings; entries marked cancelled or probably not held, appointments, internships
+        and staff lists are left out by rule. Each course takes the topic given most often to its entries; instructors are
+        named only where an entry names them in its own parentheses and they are in that term's list of instructors.</p>
+      <p><span class="runin">Overview figures.</span>—The unnumbered figures at the head of sections IX, X and XI draw only on data shown elsewhere in the report. The first sets the chronicle's eras under the station's names, its events (turning points filled) and the verified publications a year, news items left out, on one time line. The second draws each discovery from the first to the last year of its work given in its entry, marked by FHL's part in it, and below it, year by year, the courses in the class list, leaving out entries marked cancelled, probably not held or without formal classes. The third draws, year by year: the directors, associate and assistant directors, resident faculty, research faculty and staff scientists of the staff list in post; the artists and writers in residence; and the projects and gifts of Fig. 23 from 1913 on, in 2024 dollars. Their photographs come from the chronicle and from FHL's photographs of artists at work.</p>
       <p><span class="runin">Not searched.</span>—Google Scholar and Scopus (no automated access), BIOSIS Previews, Zoological
         Record and ASFA. Because of the acknowledgment gap before about 2008 (Fig. 33), counts are a lower bound, especially
         for 1985–2010 and before 1970.</p>
@@ -1979,7 +2147,7 @@
 
     <h3 class="fp-subhead" id="econ-model">The economic model</h3>
     <div class="fp-notes">
-      <p><span class="runin">Design.</span>—The economic contribution in section X follows the structure of the University of Washington's own
+      <p><span class="runin">Design.</span>—The economic contribution in section XI follows the structure of the University of Washington's own
         economic impact reports (Parker Strategy Group, 2024, for fiscal 2023): four spending sources (operations, research, students
         and visitors), with construction reported separately; direct, supply-chain (indirect) and household-spending (induced) effects; and five measures (output,
         jobs supported and sustained, labor income, value added, and state and local taxes), each for the contribution of all
@@ -2007,28 +2175,28 @@
         avoided by counting room, board and fees once (in operations), leaving scholarships out as transfers, and keeping the
         university's overhead on grants and the departmental pay of resident faculty as memo lines.</p>
       <p><span class="runin">Grants and funders.</span>—Awards for work at FHL (Fig. 21, Table VI) come from public award records. NSF's award database was searched for the station's names and places (Friday Harbor, the San Juan Islands and nearby waters), for awards performed or made in Friday Harbor, for field-station, instrument and similar programs in Washington and for awards to the station's directors and resident faculty. An AI agent (run 39) read each award's title and abstract and classed it, with a confidence; amounts are NSF's own. Awards for FHL's facilities, for research and training based at FHL and for meetings held there are counted. Awards carried out partly at FHL, and awards to scientists resident at FHL in the award's years whose records do not name it, are shown but not counted; mentions, other Friday Harbor organizations and work done elsewhere are left out. NIH projects count where the RePORTER record places the work at FHL, and USAspending gives two federal workshop grants and a sub-award. NSF grants of 1957–1971, before the database, come from the regents' minutes and NSF's annual reports. The funders named by census papers (Fig. 22) are OpenAlex's funder and award records for the <span data-source="econ_facts" data-field="display" data-where="fact=matched_papers">—</span> papers matched by DOI in the census as it stood on 2 November 2026, before the papers reviewed one by one and the re-check of records on FHL pages and CVs (above). The NSF and NIH awards these papers name were priced from NSF's database and NIH RePORTER, leaving out awards that begin more than a year after the last paper naming them, as likely misread numbers. An award counts as placed at FHL where the award search placed it there, or where its record gives Friday Harbor with the university as awardee. The projects and gifts of Fig. 23 come from the regents' minutes, FHL's archived web pages and newsletters, NSF award records, the centennial timeline and a UW news release. A fact-check re-opened the sources of these sweeps and the pricing: of 160 checks, 107 confirmed the figure, 46 corrected it and 7 could not be verified (run 39).</p>
-      <p><span class="runin">Training counts.</span>—The counts under "Beyond spending" (section X) that are not the report's own come from public sources: FHL's newsletters and news pages and a UW proposal, read from Internet Archive copies, and an NSF award's outcomes report. An AI agent gathered them and a second agent checked them; of the 28 counts gathered, the check confirmed or corrected 27 and could not open the source of one (run 50). A review before publication checked them again against their sources (run 53).</p>
+      <p><span class="runin">Training counts.</span>—The counts under "Beyond spending" (section XI) that are not the report's own come from public sources: FHL's newsletters and news pages and a UW proposal, read from Internet Archive copies, and an NSF award's outcomes report. An AI agent gathered them and a second agent checked them; of the 28 counts gathered, the check confirmed or corrected 27 and could not open the source of one (run 50). A review before publication checked them again against their sources (run 53).</p>
       <p><span class="runin">Uncertainty.</span>—Each of the <span data-source="econ_facts" data-field="display" data-where="fact=n_inputs">—</span> inputs has a stated basis. Most carry a low, central and high value and are varied together; the rest are fixed shares, mappings or memo values. The ranges quoted, most of them skewed upward, are the 10th to 90th percentiles of <span data-source="econ_facts" data-field="display" data-where="fact=n_draws">—</span> Monte Carlo draws;
-        Fig. 35 moves one input at a time. Three reviews by separate AI agents (economic method, the provenance of every input, and the
+        Fig. 36 moves one input at a time. Three reviews by separate AI agents (economic method, the provenance of every input, and the
         regional treatment against peer marine stations) raised 29 issues, 2 of them blocking and 8 major, which were answered before the results were fixed (run 41). The output per direct
         dollar, 1.81 in the state and 1.36 in the county, sits beside published values for peer marine laboratories (1.83 for
         Bigelow Laboratory in Maine, 1.53 for Duke's marine laboratory in its county).</p>
     </div>
     <figure class="fp-fig">
-      <div class="fp-controls fp-toggle" role="group" aria-label="Measure shown in Fig. 35">
+      <div class="fp-controls fp-toggle" role="group" aria-label="Measure shown in Fig. 36">
         <button type="button" data-sens="output" aria-pressed="true">Output</button>
         <button type="button" data-sens="jobs" aria-pressed="false">Jobs</button>
       </div>
       <div class="fp-chart" id="ch-econ-sens" data-source="econ_model_sensitivity"></div>
       <figcaption>
-        <h3 id="fig-econ-sens"><span class="fig">Fig. 35.</span>—What the estimate depends on.</h3>
+        <h3 id="fig-econ-sens"><span class="fig">Fig. 36.</span>—What the estimate depends on.</h3>
         <p class="cap">Yearly output (or jobs) when one input (Table X) moves from its low to its high value (for household-spending effects, over the range used in the
           simulations) and every other input stays
           at its central value; the rule marks the central estimate. The most influential inputs are shown for each region;
           hatched bars are alternative model structures rather than inputs. FHL publishes no purchasing records, so for output its
           purchases matter most in both regions, and for jobs the count of the station's own jobs does; household-spending
           effects matter mainly if the uncalibrated tables are used instead (hatched bars). Swings are
-          not additive: the range in Fig. 20 (in Science and society) combines all inputs at once.</p>
+          not additive: the range in Fig. 20 (in the Society tab) combines all inputs at once.</p>
       </figcaption>
     </figure>
     <div class="fp-fig" id="econ-inputs">
@@ -2104,8 +2272,23 @@
         license</a> (CC BY 4.0), with credit to the report. Photographs and artworks are not covered: each keeps the rights
         and credit given with it. Bibliographic details come from OpenAlex, Crossref, Web of Science, PubMed and the other
         sources described above, under their own terms. Suggested citation: Claude Opus 5.5, Willem Lee Weertman and
-        Marjorie Wonham (2026). <i>A century of research at Friday Harbor Laboratories</i>. Web report,
-        https://weertman.github.io/fhl-research-profile/.</p>
+        Marjorie Wonham (2026). <i>A century of research at Friday Harbor Laboratories</i>. Web report, version 1.1,
+        https://weertman.github.io/fhl-research-profile/. Cite the version read (<a href="#versions">Table XI</a>).</p>
+    </div>
+    <div class="fp-fig" id="versions">
+      <h3 id="tab-versions"><span class="fig">Table XI.</span>—Versions of the report.</h3>
+      <div class="fp-scroll"><table class="ruled">
+        <thead><tr><th>Version</th><th>Date</th><th>Contents</th></tr></thead>
+        <tbody>
+          <tr><td>1.0</td><td>November 2026</td><td>The census of publications and people, the Chronicle, Science and society, and Methods, as shared at the 2026 FHL symposium.</td></tr>
+          <tr><td>1.1</td><td>December 2026</td><td>Readers' corrections: papers their authors reported missing; mentoring links, career years, origins and roles reported by the people concerned or by colleagues; posts held in January 2026 shown as current, and FHL core scientists in a post on the January 2026 People page shown as at FHL; courses and co-instructors; a note on where the counts run low or high; this table. The report in five parts: Science and society divided into a Science tab (discoveries, classes) and a Society tab (economic contribution, staff, artists in residence), with Methods as section XII; a chart of the years each course was taught, and photographs of classes.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cap">Each version keeps the rules of the one before unless its entry says otherwise. A fact from a reader is
+        credited as "Reader correction (self-reported)" or "Reported by a colleague", with the date it was received; a
+        colleague who reports a fact is not named, and a citable source replaces the reader's report where one is found.</p>
+    </div>
+    <div class="fp-notes">
       <p><span class="runin">Reviews of the report.</span>—AI agents also reviewed the report itself in rounds, and most rounds tested each
         finding against the files before it was fixed. Two audits of the whole report confirmed 146 of 152 and 76 of 85
         findings (runs 36 and 42); later runs checked that the fixes held (runs 37, 43 and 44) and tried to refute the last
@@ -2153,7 +2336,7 @@
       <span class="note">average publications a year</span></div>
     <div class="fp-item"><div class="line"><span class="lab">Economic contribution, Washington</span><span class="dots"></span>
       <span class="val dash-skeleton" data-source="econ_facts" data-field="display" data-where="fact=wa_output">—</span></div>
-      <span class="note">a year in spending supported by FHL activity (range <span data-source="econ_facts" data-field="display" data-where="fact=wa_output_range">—</span>), with <span data-source="econ_facts" data-field="display" data-where="fact=wa_jobs">—</span> jobs (<span data-source="econ_facts" data-field="display" data-where="fact=wa_jobs_range">—</span>). Ranges are the 10th to 90th percentiles of simulations over the model's inputs. 2024 dollars; estimated from public sources; excludes education and the value of the science; in Science and society, section X</span></div>
+      <span class="note">a year in spending supported by FHL activity (range <span data-source="econ_facts" data-field="display" data-where="fact=wa_output_range">—</span>), with <span data-source="econ_facts" data-field="display" data-where="fact=wa_jobs">—</span> jobs (<span data-source="econ_facts" data-field="display" data-where="fact=wa_jobs_range">—</span>). Ranges are the 10th to 90th percentiles of simulations over the model's inputs. 2024 dollars; estimated from public sources; excludes education and the value of the science; in Society, section XI</span></div>
   </section>
   <section class="fp-ode" id="ode" aria-labelledby="ode-title">
     <h2 id="ode-title">Ode to the life of the sea</h2>
@@ -2162,11 +2345,12 @@
   </section>
   <div class="fp-end">
     <div class="fp-foot">
-      <div class="fp-parts" id="parts-foot">The report in four parts</div>
-      <nav class="fp-tabs" aria-label="The report in four parts, end of page">
+      <div class="fp-parts" id="parts-foot">The report in five parts</div>
+      <nav class="fp-tabs" aria-label="The report in five parts, end of page">
         <a href="#top" data-tab="report">The census</a>
         <a href="#history" data-tab="chronicle">Chronicle</a>
-        <a href="#science" data-tab="science">Science and society</a>
+        <a href="#science" data-tab="science">Science</a>
+        <a href="#society" data-tab="society">Society</a>
         <a href="#method" data-tab="methods">Methods</a>
       </nav>
     </div>
@@ -2182,7 +2366,8 @@
   // Stand-in for the dashboard runtime: fetches each dataset from data/ and serves it to the info sheet's code unchanged.
   window.FP_SITE_BASE = ''; // images (the chronicle of the station) are files next to the page
   window.dash = (() => {
-    const FILES = {"agent_stages": "data/agent_stages.csv", "agents": "data/agents.csv", "ai_workflows": "data/ai_workflows.csv", "art_images": "data/art_images.csv", "artist_programs": "data/artist_programs.csv", "artists": "data/artists.csv", "audit_by_stratum": "data/audit_by_stratum.csv", "audit_tiers": "data/audit_tiers.csv", "beyond_spending": "data/beyond_spending.csv", "by_appears": "data/by_appears.csv", "by_era": "data/by_era.csv", "by_type": "data/by_type.csv", "by_year": "data/by_year.csv", "by_year_appears": "data/by_year_appears.csv", "candidate_status": "data/candidate_status.csv", "census_steps": "data/census_steps.csv", "classes": "data/classes.csv", "coauthor_places": "data/coauthor_places.csv", "course_topics": "data/course_topics.csv", "discoveries": "data/discoveries.csv", "discovery_refs": "data/discovery_refs.csv", "econ_award_scopes": "data/econ_award_scopes.csv", "econ_capital_timeline": "data/econ_capital_timeline.csv", "econ_facts": "data/econ_facts.csv", "econ_funders_by_decade": "data/econ_funders_by_decade.csv", "econ_gfp_chain": "data/econ_gfp_chain.csv", "econ_gfp_pubmed": "data/econ_gfp_pubmed.csv", "econ_model_by_source": "data/econ_model_by_source.csv", "econ_model_inputs": "data/econ_model_inputs.csv", "econ_model_sensitivity": "data/econ_model_sensitivity.csv", "econ_model_totals": "data/econ_model_totals.csv", "econ_money_sources": "data/econ_money_sources.csv", "econ_research_by_fy": "data/econ_research_by_fy.csv", "eras": "data/eras.csv", "headline": "data/headline.csv", "history_eras": "data/history_eras.csv", "history_events": "data/history_events.csv", "history_images": "data/history_images.csv", "lineage": "data/lineage.csv", "lineage_people": "data/lineage_people.csv", "methods_checks": "data/methods_checks.csv", "methods_facts": "data/methods_facts.csv", "network_split": "data/network_split.csv", "news_by_year": "data/news_by_year.csv", "organisms_by_decade": "data/organisms_by_decade.csv", "people": "data/people.csv", "people_links": "data/people_links.csv", "places": "data/places.csv", "profiles": "data/profiles.csv", "prompts": "data/prompts.csv", "publications": "data/publications.csv", "recall_by_decade": "data/recall_by_decade.csv", "staff": "data/staff.csv", "top_cited": "data/top_cited.csv", "top_venues": "data/top_venues.csv", "topics_by_decade": "data/topics_by_decade.csv", "whiteley_by_field": "data/whiteley_by_field.csv", "world_land": "data/world_land.json"};
+    const FILES = {"agent_stages": "data/agent_stages.csv", "agents": "data/agents.csv", "ai_workflows": "data/ai_workflows.csv", "art_images": "data/art_images.csv", "artist_programs": "data/artist_programs.csv", "artists": "data/artists.csv", "audit_by_stratum": "data/audit_by_stratum.csv", "audit_tiers": "data/audit_tiers.csv", "beyond_spending": "data/beyond_spending.csv", "by_appears": "data/by_appears.csv", "by_era": "data/by_era.csv", "by_type": "data/by_type.csv", "by_year": "data/by_year.csv", "by_year_appears": "data/by_year_appears.csv", "candidate_status": "data/candidate_status.csv", "census_steps": "data/census_steps.csv", "classes": "data/classes.csv", "coauthor_places": "data/coauthor_places.csv", "colleagues": "data/colleagues.csv", "core_levels": "data/core_levels.csv", "course_spans": "data/course_spans.csv", "course_topics": "data/course_topics.csv", "discoveries": "data/discoveries.csv", "discovery_refs": "data/discovery_refs.csv", "econ_award_scopes": "data/econ_award_scopes.csv", "econ_capital_timeline": "data/econ_capital_timeline.csv", "econ_facts": "data/econ_facts.csv", "econ_funders_by_decade": "data/econ_funders_by_decade.csv", "econ_gfp_chain": "data/econ_gfp_chain.csv", "econ_gfp_pubmed": "data/econ_gfp_pubmed.csv", "econ_model_by_source": "data/econ_model_by_source.csv", "econ_model_inputs": "data/econ_model_inputs.csv", "econ_model_sensitivity": "data/econ_model_sensitivity.csv", "econ_model_totals": "data/econ_model_totals.csv", "econ_money_sources": "data/econ_money_sources.csv", "econ_research_by_fy": "data/econ_research_by_fy.csv", "era_cutoff": "data/era_cutoff.csv", "eras": "data/eras.csv", "headline": "data/headline.csv", "history_eras": "data/history_eras.csv", "history_events": "data/history_events.csv", "history_images": "data/history_images.csv", "lineage": "data/lineage.csv", "lineage_people": "data/lineage_people.csv", "methods_checks": "data/methods_checks.csv", "methods_facts": "data/methods_facts.csv", "network_split": "data/network_split.csv", "news_by_year": "data/news_by_year.csv", "organisms_by_decade": "data/organisms_by_decade.csv", "p4_publications": "data/p4_publications.csv", "people": "data/people.csv", "people_links": "data/people_links.csv", "places": "data/places.csv", "profiles": "data/profiles.csv", "prompts": "data/prompts.csv", "publications": "data/publications.csv", "recall_by_decade": "data/recall_by_decade.csv", "staff": "data/staff.csv", "top_cited": "data/top_cited.csv", "top_venues": "data/top_venues.csv", "topics_by_decade": "data/topics_by_decade.csv", "whiteley_by_field": "data/whiteley_by_field.csv", "world_land": "data/world_land.json"};
+    const LAZY = ['colleagues', 'p4_publications'];
     const store = {}, calcs = {}, draws = [];
     const run = (fn) => { try { fn(); } catch (e) { console.error(e); } };
     // Figures depend only on the width: redraw when it changes (not when a phone's toolbar hides, which changes the height).
@@ -2202,18 +2387,22 @@
           return { status: 'ok', data: c.fn(...ins.map((d) => d.data)) };
         }
         if (!FILES[id]) return { status: 'missing', data: [] };
+        if (window.d3 && LAZY.includes(id) && !store[id]) { store[id] = { status: 'loading', data: [] }; get(id).then(() => draws.forEach(run)); }
         return store[id] || { status: 'loading', data: [] };
       },
       onData(fn) { draws.push(fn); run(fn); },
       calc(id, def) { calcs[id] = def; },
       colors: [],
     };
+    // Fetch one dataset into the store; a failed fetch is recorded as an error, not thrown.
+    const get = (id) => fetch(FILES[id])
+      .then((r) => { if (!r.ok) throw new Error(`${FILES[id]}: HTTP ${r.status}`); return FILES[id].endsWith('.json') ? r.json() : r.text(); })
+      .then((d) => { const rows = typeof d === 'string' ? d3.csvParse(d) : d; store[id] = { status: 'ok', data: rows, columns: rows.columns || [] }; })
+      .catch((e) => { console.error(e); store[id] = { status: 'error', data: [] }; });
     if (window.d3) {
-      Promise.all(Object.entries(FILES).map(([id, file]) => fetch(file)
-        .then((r) => { if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`); return file.endsWith('.json') ? r.json() : r.text(); })
-        .then((d) => { const rows = typeof d === 'string' ? d3.csvParse(d) : d; store[id] = { status: 'ok', data: rows, columns: rows.columns || [] }; })
-        .catch((e) => { console.error(e); store[id] = { status: 'error', data: [] }; })))
-        .then(() => draws.forEach(run));
+      // Datasets in LAZY are fetched only when the page first asks for them (the colleague pairs, when Fig. 11's
+      // slider first reaches L3); the rest are fetched when the page opens.
+      Promise.all(Object.keys(FILES).filter((id) => !LAZY.includes(id)).map(get)).then(() => draws.forEach(run));
     }
     return api;
   })();
@@ -2578,7 +2767,7 @@
   });
   dash.calc('people_summary', {
     title: 'FHL core scientists in brief',
-    description: 'Counts from the table of FHL core scientists: how many, where they came from (by region), how many moved on, to how many countries, and how many still publish from FHL.',
+    description: 'Counts from the table of FHL core scientists: how many are identified by address, where they came from (by region), how many moved on, to how many countries, and how many are still at FHL (publishing from it in the last three years, or listed in a post on its January 2026 People page); and how many are historical FHL core scientists and how many come from the station\'s records.',
     inputs: ['people'],
     fn: (all) => { const people = all.filter((p) => (p.basis || 'address') === 'address'); return [{
       scientists: people.length,
@@ -2588,7 +2777,8 @@
       moved_on: people.filter((p) => p.status === 'Moved on').length,
       destination_countries: new Set(people.filter((p) => p.status === 'Moved on').map((p) => p.went_to_country)).size,
       still_at_fhl: people.filter((p) => p.status === 'Still at FHL').length,
-      historical: all.length - people.length,
+      historical: all.filter((p) => p.basis === 'historical').length, // the historical FHL core scientists
+      records: all.filter((p) => p.basis === 'records').length, // the records route (C), careers begun before the era cutoff
     }]; },
   });
   dash.calc('topics_share_by_decade', {
@@ -2619,6 +2809,11 @@
 
 <script>
   const { f, compact, pct, FILL, SERIES, SERIES_LONG, state: fpState, legend, hbars, stackedYears, multiples, svgFor, showTip, hideTip, textWidth, phone, cleanAxis } = window.FP;
+  // The era cutoff of the core-scientist levels (methods_facts: core_cutoff): records count at C1 for careers begun before
+  // it, and at C3 from it on. null until methods_facts has loaded.
+  const coreCutoff = () => { const m = dash.data('methods_facts'); const r = m.status === 'ok' ? m.data.find((x) => x.fact === 'core_cutoff') : null;
+    return r && /^\d{4}$/.test(String(r.value)) ? String(r.value) : null; };
+  const laterRecords = () => (coreCutoff() ? `records from ${coreCutoff()} on` : 'later records');
   // While the figures are drawn, the tabs whose figures are skipped (see drawAll); null at any other time.
   let skipTabs = null;
   const inScope = (el) => !skipTabs || !el || !skipTabs.has(tabOfEl(el));
@@ -2630,6 +2825,8 @@
     'Puget Sound Biological Station': 'Biological Station', 'UW Oceanographic Laboratories': 'Oceanographic Laboratories',
     'Friday Harbor Laboratories': 'Friday Harbor Laboratories' };
 
+  // A graduate-committee link: from committee lists, or a reader's report that names a committee member.
+  const isCommittee = (l) => l.source === 'Graduate committee' || /committee member/.test(String(l.relationship || ''));
   // How and why each connection in Fig. 11 was made: the relationship, where it was found, and a link to the evidence.
   const how = (l, side) => {
     const yr = /\d/.test(String(l.year || '')) ? `, ${l.year}` : '';
@@ -2642,6 +2839,18 @@
       'undergraduate thesis advisor': 'undergraduate thesis student', 'thesis second advisor': 'thesis student they advised as second advisor', 'thesis third advisor': 'thesis student they advised as third advisor', 'dissertation third advisor': 'dissertation student they advised as third advisor',
       'PhD advisor, then postdoc host': 'PhD student, then postdoc', 'probable PhD advisor': 'probable PhD student', 'REU research mentor': 'REU student' };
     const degree = /^MS/.test(rel) ? "master's" : 'doctoral';
+    // A reader's report: the relationship may be named from either side, so word it for the person the line describes,
+    // then credit the report and its date ("YYYY-MM-DD" for a self-report, a month for a colleague's).
+    const rd = /^(Reader correction \(self-reported\)|Reported by a colleague)(.*)$/.exec(String(l.source || ''));
+    if (rd) {
+      const by = /^Reader/.test(rd[1]) ? 'reported by the person' : 'reported by a colleague';
+      const word = /committee/.test(rel)
+        ? (side === 'mentor' ? 'served on their graduate committee' : 'graduate student whose committee they served on')
+        : side === 'mentor'
+          ? (senior[rel] || rel || 'mentor')
+          : (junior[rel] || (senior[rel] ? rel : rel.replace(/\badvisor\b/, 'advisee').replace(/\bsupervisor\b/, 'supervisee').replace(/\bmentor\b/, 'mentee')) || 'mentee');
+      return `${word}${yr} (${by}${rd[2]})`;
+    }
     if (l.source === 'Co-authorship, confirmed') {
       const word = rel ? ((side === 'mentor' ? senior : junior)[rel] || rel) : '';
       return `${word || 'mentoring link'}, found from co-authorship and ${/^probable/.test(rel) ? 'supported by' : 'confirmed in'} public records${yr}`;
@@ -2684,6 +2893,7 @@
   // Declared before dash.onData, which runs its callback immediately and reaches drawPubs.
   const q = document.getElementById('pub-q');
   const tierSel = document.getElementById('pub-tier');
+  const levelSel = document.getElementById('pub-level');
   const topicSel = document.getElementById('pub-topic');
   // ---- people figures: map, mentoring network and citation network --------------------------------------------------------
   // ---- map projections ---------------------------------------------------------------------------------------
@@ -2780,14 +2990,26 @@
       String(x.dataset.map ? x.dataset.map === mapMode : x.dataset.view === mapView)));
     safely(document.getElementById('ch-map'), drawMap);
   }));
-  let treeLinks = 'all';
-  document.querySelectorAll('[data-links]').forEach((b) => b.addEventListener('click', () => {
-    treeLinks = b.dataset.links;
-    if (treeLinks === 'documented' && keyFilter === 'inferred') keyFilter = null;
-    document.querySelectorAll('[data-links]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.links === treeLinks)));
-    if (lineage) applyFind(); // a person picked by clicking is let go and a searched one kept, as when the figure was redrawn at once
+  // Fig. 11's controls: the evidence a link needs (L1 to L4, each level adding to the ones before), the level of FHL core
+  // scientists marked (C1, the default, to C3), and the FHL-tie filter (off unless the reader turns it on). Each change
+  // draws the figure again on the same layout; a person picked by clicking stays picked while they are still shown.
+  const netLevel = document.getElementById('net-level'), netLevelOut = document.getElementById('net-level-out');
+  const netCore = document.getElementById('net-core'), netTie = document.getElementById('net-tie');
+  const LEVEL_TEXT = ['documented', 'adds inferred', 'adds colleagues', 'adds acknowledged help'];
+  let treeLevel = Math.min(4, Math.max(1, +netLevel.value || 1)), coreLevel = Math.min(3, Math.max(1, +netCore.value || 1)), treeTie = !!netTie.checked;
+  const syncNetCtl = () => {
+    netLevelOut.textContent = `L${treeLevel} · ${LEVEL_TEXT[treeLevel - 1]}`;
+    netLevel.setAttribute('aria-valuetext', `L${treeLevel}, ${LEVEL_TEXT[treeLevel - 1]}`);
+  };
+  const netRedraw = () => {
+    const p8 = lineage && lineage.pinned;
     safely(document.getElementById('ch-tree'), drawTree);
-  }));
+    if (p8 && lineage && !lineage.pinned && lineage.names.includes(p8)) { lineage.pinned = p8; lineage.syncKey(); lineage.rest(); }
+  };
+  syncNetCtl();
+  netLevel.addEventListener('input', () => { const v = +netLevel.value; if (v === treeLevel) return; treeLevel = v; syncNetCtl(); netRedraw(); });
+  netCore.addEventListener('change', () => { coreLevel = +netCore.value; netRedraw(); });
+  netTie.addEventListener('change', () => { treeTie = netTie.checked; netRedraw(); });
   // Find a person: follow their lineage in the mentoring network, underline them in the citation network, filter Table I.
   // Matching ignores case, accents, punctuation and word order: every word typed must begin a word of the name, so
   // "drew harvell", "Harvell, Drew" and "harv" all find "C. Drew Harvell".
@@ -2807,6 +3029,9 @@
     const lp = dash.data('lineage_people'), pp = dash.data('people');
     if (lp.status === 'ok') lp.data.forEach((r) => add(r.name, 'network'));
     if (pp.status === 'ok') pp.data.forEach((r) => add(r.name, 'Table I'));
+    // FHL core scientists at the wider levels (C2, C3) who are in neither: their card gives the reason they count
+    const cl = dash.data('core_levels');
+    if (cl.status === 'ok') cl.data.forEach((r) => { if (r.core_level !== 'C1' && !where.has(r.name) && !(r.network_name && where.has(r.network_name))) add(r.name, `core level ${r.core_level}`); });
     return where;
   };
   const applyFind = () => {
@@ -2846,20 +3071,38 @@
     close.addEventListener('click', () => { chosen = null; peopleQ.value = ''; applyFind(); peopleQ.focus(); });
     head.append(close); kids.push(head);
     const facts = [];
-    if (person && person.basis === 'historical') {
-      facts.push(`Historical FHL core scientist (${person.first_fhl_year}–${person.last_fhl_year}): ${person.roles}`);
+    const span = (a, b) => (String(a) === String(b) ? `${a}` : `${a}–${b}`);  // one year reads once
+    const histP = person && (person.basis === 'historical' || person.basis === 'records');
+    if (histP) {
+      // the records route (C): roles in the station's records, with the person's status where it is not "Historical"
+      const kind = person.basis === 'records' ? 'FHL core scientist from the station\'s records' : 'Historical FHL core scientist';
+      facts.push(`${kind} (${span(person.first_fhl_year, person.last_fhl_year)}): ${person.roles}`);
+      if (person.basis === 'records' && person.status && person.status !== 'Historical') facts.push(person.status.replace(/^\w/, (c) => c.toLowerCase()));
       if (/\d/.test(String(person.death_year || ''))) facts.push(`died ${person.death_year}`);
     } else if (person) {
-      facts.push(`FHL core scientist: ${f(+person.fhl_works)} FHL-address papers, ${person.first_fhl_year}–${person.last_fhl_year}`);
+      facts.push(`FHL core scientist: ${f(+person.fhl_works)} FHL-address papers, ${span(person.first_fhl_year, person.last_fhl_year)}`);
       if (person.came_from) facts.push(`came from ${person.came_from}`);
       facts.push(person.went_to ? `went to ${person.went_to}` : person.status.replace(/^\w/, (c) => c.toLowerCase()));
     } else if (node) facts.push(`In the mentoring network; career began about ${node.year}`);
     if (facts.length) kids.push(el('p', 'facts', facts.join('; ') + '.'));
-    if (person && person.basis === 'historical') {
+    // For a core scientist at a wider level (C2, C3), the level and why the person reaches it, with its source.
+    const cl = dash.data('core_levels');
+    const core = cl.status === 'ok' ? cl.data.find((r) => r.name === name) || cl.data.find((r) => r.network_name === name) : null;
+    if (core && core.core_reason && !person) { // people in Table I have their facts above
+      const LEVELS = { C1: 'C1, the default level', C2: 'C2, which adds research sites', C3: `C3, which adds ${laterRecords()}` };
+      const note = el('p', 'note', `FHL core scientist at level ${LEVELS[core.core_level] || core.core_level}: ${core.core_reason}`);
+      if (/^https?:/.test(String(core.source || ''))) { const a = el('a', null, 'source'); a.href = core.source; a.target = '_blank'; a.rel = 'noopener'; note.append(' ', a); }
+      kids.push(note);
+    }
+    if (histP) {
       let src = []; try { src = JSON.parse(person.role_sources || '[]'); } catch (e) { src = []; }
       if (src.length) {
         const note = el('p', 'note', 'Documented in: ');
-        src.slice(0, 8).forEach((x, i) => { const a = el('a', null, x.source || x.url); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; note.append(a); if (i < Math.min(src.length, 8) - 1) note.append('; '); });
+        src.slice(0, 8).forEach((x, i) => {
+          if (/^https?:/.test(String(x.url || ''))) { const a = el('a', null, x.source || x.url); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; note.append(a); }
+          else note.append(x.source || 'an unnamed source'); // a source with no web page is named as plain text
+          if (i < Math.min(src.length, 8) - 1) note.append('; ');
+        });
         note.append('.'); kids.push(note);
       }
     }
@@ -2884,7 +3127,7 @@
       String(prof.text || '').split(/\n\n+/).forEach((para) => kids.push(el('p', 'para', para)));
       let src = [];
       try { src = JSON.parse(prof.sources || '[]'); } catch (e) { src = []; }
-      const note = el('p', 'note', prof.kind === 'listing' ? 'From the page listed.' : prof.kind === 'section'
+      const note = el('p', 'note', prof.kind === 'listing' ? (src.length && src.every((x) => !x.url) ? "From a reader's report." : 'From the page listed.') : prof.kind === 'section'
         ? 'Written by Claude Opus 5.5 from the public sources listed, then fact-checked by a second AI agent. It may contain errors.'
         : 'Written by Claude Opus 5.5 from the census and the public sources listed, then fact-checked by a second AI agent. It may contain errors.');
       if (src.length) {
@@ -3186,15 +3429,17 @@
     return ys;
   }
 
-  // The overviews at the head of the Chronicle (section IX) and of Science and society (section X): a row of photographs,
+  // The overviews at the head of the Chronicle (section IX), Science (section X) and Society (section XI): a row of photographs,
   // each a link that opens one part of the tab, over one figure on a shared time line. The photographs are images the
   // chronicle and the artists' archive already show, with their credits. Drawn with the rest, and again when either tab is
   // opened, since the figures need the tab on screen to measure their width.
   const OV_ERA_IMG = { 1903: 'IMG053', 1909: 'IMG020', 1918: 'IMG016', 1930: 'IMG141', 1958: 'IMG023' };
   const OV_SCI = [
     { img: 'IMG122', href: '#discoveries', name: 'Discoveries' },
-    { img: 'IMG026', href: '#economics', name: 'Economic contribution' },
     { img: 'IMG130', href: '#arch-classes', name: 'Classes' },
+  ];
+  const OV_SOC = [
+    { img: 'IMG026', href: '#economics', name: 'Economic contribution' },
     { img: 'IMG171', href: '#arch-staff', name: 'Directors and staff' },
     { img: 'ART14', href: '#arch-artists', name: 'Artists in residence' },
   ];
@@ -3229,6 +3474,7 @@
   function drawOverviews() {
     safely(document.getElementById('ch-hist-ov'), drawHistOverview);
     safely(document.getElementById('ch-sci-ov'), drawSciOverview);
+    safely(document.getElementById('ch-soc-ov'), drawSocOverview);
   }
   function drawHistOverview() {
     const el = document.getElementById('ch-hist-ov'), box = document.getElementById('hist-ov-plates');
@@ -3300,11 +3546,45 @@
       .call(d3.axisBottom(x).tickValues(ph ? [1910, 1950, 1990, 2020] : [1910, 1930, 1950, 1970, 1990, 2010]).tickFormat((d) => d).tickSizeOuter(0)).call(cleanAxis);
     ovLeaders(svg, el, plates, eras.map((e) => (x(e.start) + x(Math.min(e.end, 2026) + 1)) / 2), lead);
   }
+  // The shared parts of the Science and Society overviews: a row's name at left and its totals at right (the name shortened
+  // if they would meet), and rows of yearly bars on the overview's time line, each with its own scale and a hover layer.
+  function ovTitle(svg, width, yy, t, total) {
+    let rw = 0;
+    if (total) rw = svg.append('text').attr('class', 'pcount').attr('x', width - 3).attr('y', yy - 6).attr('text-anchor', 'end').text(total).node().getComputedTextLength();
+    svg.append('text').attr('class', 'ptitle').attr('x', 3).attr('y', yy - 6).text(t)
+      .each(function () { let s = t; while (this.getComputedTextLength() > width - rw - 18 && s.length > 6) { s = s.slice(0, -2); this.textContent = `${s}…`; } });
+  }
+  function ovYearRows(el, svg, x, width, rows, rowH) {
+    const bw = Math.max(1, x(1904) - x(1903) - (x(1904) - x(1903) > 4 ? 1 : 0));
+    rows.forEach((r) => {
+      const vals = [...r.data.entries()].filter(([yr, v]) => v > 0 && yr >= 1903 && yr <= 2026);
+      const vmax = d3.max(vals, ([, v]) => v) || 1;
+      const yy = d3.scaleLinear([0, vmax], [r.top + rowH, r.top]);
+      ovTitle(svg, width, r.top, r.title, `${r.total} · peak ${r.fmt(vmax)}`);
+      svg.append('line').attr('class', 'base').attr('x1', 3).attr('x2', width - 3).attr('y1', r.top + rowH).attr('y2', r.top + rowH).style('stroke-width', 0.6);
+      svg.append('g').selectAll('rect').data(vals).join('rect').attr('class', 'mark').style('stroke-width', bw > 3 ? 0.5 : 0)
+        .attr('x', ([yr]) => x(yr)).attr('width', bw).attr('y', ([, v]) => yy(v)).attr('height', ([, v]) => r.top + rowH - yy(v))
+        .style('fill', r.fill);
+      svg.append('rect').attr('x', 3).attr('y', r.top).attr('width', width - 6).attr('height', rowH).style('fill', 'transparent')
+        .on('mousemove', (event) => {
+          const yr = Math.floor(x.invert(d3.pointer(event, svg.node())[0]));
+          showTip(el, event, `${yr} · ${r.title.replace(/, 2024 dollars$/, '')}`, [[null, null, r.data.get(yr) ? r.fmt(r.data.get(yr)) : 'none recorded']]);
+        })
+        .on('mouseleave', () => hideTip(el));
+    });
+  }
+  const ovAxis = (svg, x, y) => svg.append('g').attr('transform', `translate(0,${y})`)
+    .call(d3.axisBottom(x).tickValues(phone() ? [1910, 1950, 1990, 2020] : [1910, 1930, 1950, 1970, 1990, 2010]).tickFormat((d) => d).tickSizeOuter(0)).call(cleanAxis)
+    .call((g) => g.select('.domain').remove());
+  const ovGrid = (svg, x, y0, y1) => svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${y0})`)
+    .call(d3.axisTop(x).tickValues([1910, 1930, 1950, 1970, 1990, 2010]).tickFormat('').tickSize(-(y1 - y0))).call(cleanAxis)
+    .call((g) => g.select('.domain').remove());
+  // Science at a glance: the discoveries over the years of their work, packed into lanes, and the courses taught a year.
   function drawSciOverview() {
     const el = document.getElementById('ch-sci-ov'), box = document.getElementById('sci-ov-plates');
     if (!el || !box) return;
     hideTip(el);
-    const need = ['discoveries', 'classes', 'staff', 'artists', 'econ_capital_timeline', 'history_images', 'art_images'];
+    const need = ['discoveries', 'classes', 'history_images', 'art_images'];
     if (!state(el, need)) return;
     const ph = phone();
     const imgs = new Map([...dash.data('history_images').data, ...dash.data('art_images').data].map((r) => [r.image_id, r]));
@@ -3315,20 +3595,9 @@
     const split = (t) => String(t || '').split(/\s+\|\s+/).map((v) => v.trim()).filter(Boolean);
     const notCourse = /no formal classes|\(cancell?ed\)|probably not held/i;
     const courses = d3.rollup(dash.data('classes').data, (v) => d3.sum(v, (r) => split(r.title).filter((t) => !notCourse.test(t)).length), (r) => +r.year);
-    const SCI_STAFF = new Set(['director', 'associate or assistant director', 'resident faculty', 'research faculty or staff scientist']);
-    const posts = dash.data('staff').data.filter((r) => SCI_STAFF.has(r.category) && +r.start_year)
-      .map((r) => ({ a: +r.start_year, b: Math.min(2026, Math.max(+r.end_year || +r.start_year, +r.start_year)) }));
-    const artists = dash.data('artists').data;
-    const artYears = new Map();
-    artists.forEach((r) => artistYears(r).forEach((yr) => artYears.set(yr, (artYears.get(yr) || 0) + 1)));
-    const capital = d3.rollup(dash.data('econ_capital_timeline').data.filter((r) => +r.amount_2024), (v) => d3.sum(v, (r) => +r.amount_2024), (r) => +r.year);
-    const money = (v) => (v >= 1e6 ? `$${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)} million` : `$${f(Math.round(v / 1e3))} thousand`);
     const nCourses = d3.sum([...courses.values()]);
-    const econ = dash.data('econ_facts').status === 'ok' ? (dash.data('econ_facts').data.find((r) => r.fact === 'wa_output') || {}).display : null;
     const items = OV_SCI.map((it) => ({ ...it, im: imgs.get(it.img) }));
-    const subs = { '#discoveries': `${f(disc.length)} discoveries`, '#economics': econ ? `about ${econ} a year` : null,
-      '#arch-classes': `${f(nCourses)} course entries`, '#arch-staff': `${f(dash.data('staff').data.length)} posts`,
-      '#arch-artists': `${f(artists.length)} artists and writers` };
+    const subs = { '#discoveries': `${f(disc.length)} discoveries`, '#arch-classes': `${f(nCourses)} course entries` };
     ovPlates(box, items.map((it) => ({ im: it.im, href: it.href, name: it.name, sub: subs[it.href] })));
     ovCredits(document.getElementById('sci-ov-credits'), items.map((it) => it.im));
     const TIES = [['Done at FHL', FILL.solid], ['Based at FHL, work partly elsewhere', FILL.hatch], ['Partly at FHL', FILL.open]];
@@ -3344,28 +3613,14 @@
     const discH = lanes.length * (laneH + laneGap);
     const rows = [
       { key: 'courses', title: 'Courses taught a year', data: courses, fill: FILL.solid, fmt: (v) => `${f(v)} course${v === 1 ? '' : 's'}`, total: `${f(nCourses)} in all` },
-      { key: 'staff', title: 'Directors and faculty in residence, in post', data: new Map(d3.range(1904, 2027).map((yr) => [yr, posts.filter((p) => p.a <= yr && yr <= p.b).length])),
-        fill: FILL.cross, fmt: (v) => `${f(v)} in post`, total: `${f(posts.length)} posts` },
-      { key: 'artists', title: 'Artists and writers in residence', data: artYears, fill: FILL.dots, fmt: (v) => `${f(v)} in residence`, total: `${f(artists.length)} in all` },
-      { key: 'capital', title: 'Buildings, docks, land, vessels and instruments, 2024 dollars', data: capital, fill: FILL.hatch, fmt: money,
-        total: `${money(d3.sum([...capital.values()]))} in all` },
     ];
     const discTop = labH + 3;
     let top = discTop + discH + rowGap;
     rows.forEach((r) => { r.top = top + labH; top = r.top + rowH + rowGap; });
     const { svg, width } = svgFor(el, top + 16);
     const x = d3.scaleLinear([1903, 2027], [3, width - 3]);
-    const bw = Math.max(1, x(1904) - x(1903) - (x(1904) - x(1903) > 4 ? 1 : 0));
-    const title = (yy, t, total) => { // the row's name at left, its totals at right; the name is shortened if they would meet
-      let rw = 0;
-      if (total) rw = svg.append('text').attr('class', 'pcount').attr('x', width - 3).attr('y', yy - 6).attr('text-anchor', 'end').text(total).node().getComputedTextLength();
-      svg.append('text').attr('class', 'ptitle').attr('x', 3).attr('y', yy - 6).text(t)
-        .each(function () { let s = t; while (this.getComputedTextLength() > width - rw - 18 && s.length > 6) { s = s.slice(0, -2); this.textContent = `${s}…`; } });
-    };
-    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${discTop})`)
-      .call(d3.axisTop(x).tickValues([1910, 1930, 1950, 1970, 1990, 2010]).tickFormat('').tickSize(-(top - discTop))).call(cleanAxis)
-      .call((g) => g.select('.domain').remove());
-    title(discTop, 'Discoveries, over the years of their work', `${f(disc.length)} in all`);
+    ovGrid(svg, x, discTop, top);
+    ovTitle(svg, width, discTop, 'Discoveries, over the years of their work', `${f(disc.length)} in all`);
     const tieFill = (d) => (TIES.find(([k]) => k === d.tie_label) || TIES[2])[1];
     svg.append('g').selectAll('rect').data(disc).join('rect').attr('class', 'mark dl')
       .attr('x', (d) => x(d.a)).attr('y', (d) => discTop + d.lane * (laneH + laneGap)).attr('height', laneH)
@@ -3374,25 +3629,49 @@
       .on('mousemove', (event, d) => showTip(el, event, d.title, [[null, null, `${d.years_short || d.years} · ${d.tie_label}`], [null, null, d.group]]))
       .on('mouseleave', () => hideTip(el))
       .on('click', (event, d) => { location.hash = `#disc-${d.id}`; });
-    rows.forEach((r) => {
-      const vals = [...r.data.entries()].filter(([yr, v]) => v > 0 && yr >= 1903 && yr <= 2026);
-      const vmax = d3.max(vals, ([, v]) => v) || 1;
-      const yy = d3.scaleLinear([0, vmax], [r.top + rowH, r.top]);
-      title(r.top, r.title, `${r.total} · peak ${r.fmt(vmax)}`);
-      svg.append('line').attr('class', 'base').attr('x1', 3).attr('x2', width - 3).attr('y1', r.top + rowH).attr('y2', r.top + rowH).style('stroke-width', 0.6);
-      svg.append('g').selectAll('rect').data(vals).join('rect').attr('class', 'mark').style('stroke-width', bw > 3 ? 0.5 : 0)
-        .attr('x', ([yr]) => x(yr)).attr('width', bw).attr('y', ([, v]) => yy(v)).attr('height', ([, v]) => r.top + rowH - yy(v))
-        .style('fill', r.key === 'courses' ? FILL.solid : r.fill);
-      svg.append('rect').attr('x', 3).attr('y', r.top).attr('width', width - 6).attr('height', rowH).style('fill', 'transparent')
-        .on('mousemove', (event) => {
-          const yr = Math.floor(x.invert(d3.pointer(event, svg.node())[0]));
-          showTip(el, event, `${yr} · ${r.title.replace(/, 2024 dollars$/, '')}`, [[null, null, r.data.get(yr) ? r.fmt(r.data.get(yr)) : 'none recorded']]);
-        })
-        .on('mouseleave', () => hideTip(el));
-    });
-    svg.append('g').attr('transform', `translate(0,${top - rowGap})`)
-      .call(d3.axisBottom(x).tickValues(ph ? [1910, 1950, 1990, 2020] : [1910, 1930, 1950, 1970, 1990, 2010]).tickFormat((d) => d).tickSizeOuter(0)).call(cleanAxis)
-      .call((g) => g.select('.domain').remove());
+    ovYearRows(el, svg, x, width, rows, rowH);
+    ovAxis(svg, x, top - rowGap);
+  }
+  // Society at a glance: directors and faculty in post, artists and writers in residence, and capital put in, a year.
+  function drawSocOverview() {
+    const el = document.getElementById('ch-soc-ov'), box = document.getElementById('soc-ov-plates');
+    if (!el || !box) return;
+    hideTip(el);
+    const need = ['staff', 'artists', 'econ_capital_timeline', 'history_images', 'art_images'];
+    if (!state(el, need)) return;
+    const ph = phone();
+    const imgs = new Map([...dash.data('history_images').data, ...dash.data('art_images').data].map((r) => [r.image_id, r]));
+    const SCI_STAFF = new Set(['director', 'associate or assistant director', 'resident faculty', 'research faculty or staff scientist']);
+    const inPost = (r) => r.current === true || String(r.current).toLowerCase() === 'true'; // typed online, text on the site
+    const posts = dash.data('staff').data.filter((r) => SCI_STAFF.has(r.category) && +r.start_year)
+      .map((r) => ({ a: +r.start_year, b: inPost(r) ? 2026 : Math.min(2026, Math.max(+r.end_year || +r.start_year, +r.start_year)) }));
+    const artists = dash.data('artists').data;
+    const artYears = new Map();
+    artists.forEach((r) => artistYears(r).forEach((yr) => artYears.set(yr, (artYears.get(yr) || 0) + 1)));
+    const capital = d3.rollup(dash.data('econ_capital_timeline').data.filter((r) => +r.amount_2024), (v) => d3.sum(v, (r) => +r.amount_2024), (r) => +r.year);
+    const money = (v) => (v >= 1e6 ? `$${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)} million` : `$${f(Math.round(v / 1e3))} thousand`);
+    const econ = dash.data('econ_facts').status === 'ok' ? (dash.data('econ_facts').data.find((r) => r.fact === 'wa_output') || {}).display : null;
+    const items = OV_SOC.map((it) => ({ ...it, im: imgs.get(it.img) }));
+    const subs = { '#economics': econ ? `about ${econ} a year` : null,
+      '#arch-staff': `${f(dash.data('staff').data.length)} posts`, '#arch-artists': `${f(artists.length)} artists and writers` };
+    ovPlates(box, items.map((it) => ({ im: it.im, href: it.href, name: it.name, sub: subs[it.href] })));
+    ovCredits(document.getElementById('soc-ov-credits'), items.map((it) => it.im));
+    const labH = 18, rowGap = 14, rowH = ph ? 30 : 40;
+    const rows = [
+      { key: 'staff', title: 'Directors and faculty in residence, in post', data: new Map(d3.range(1904, 2027).map((yr) => [yr, posts.filter((p) => p.a <= yr && yr <= p.b).length])),
+        fill: FILL.cross, fmt: (v) => `${f(v)} in post`, total: `${f(posts.length)} posts` },
+      { key: 'artists', title: 'Artists and writers in residence', data: artYears, fill: FILL.dots, fmt: (v) => `${f(v)} in residence`, total: `${f(artists.length)} in all` },
+      { key: 'capital', title: 'Buildings, docks, land, vessels and instruments, 2024 dollars', data: capital, fill: FILL.hatch, fmt: money,
+        total: `${money(d3.sum([...capital.values()]))} in all` },
+    ];
+    const rowsTop = 3;
+    let top = rowsTop;
+    rows.forEach((r) => { r.top = top + labH; top = r.top + rowH + rowGap; });
+    const { svg, width } = svgFor(el, top + 16);
+    const x = d3.scaleLinear([1903, 2027], [3, width - 3]);
+    ovGrid(svg, x, rows[0].top, top);
+    ovYearRows(el, svg, x, width, rows, rowH);
+    ovAxis(svg, x, top - rowGap);
   }
 
   // Under the mentoring network (Fig. 11), on its time axis: the technicians and staff from the chronicle's staff archive
@@ -3416,7 +3695,8 @@
       const k = key(r.name);
       if (!k || known.has(k)) return;
       const prev = seen.get(k);
-      if (!prev || +r.start_year < prev.year) seen.set(k, { name: r.name, role: r.role, year: +r.start_year, end: r.end_year, tech: TECH.has(r.category) });
+      const cur = r.current === true || String(r.current).toLowerCase() === 'true';
+      if (!prev || +r.start_year < prev.year) seen.set(k, { name: r.name, role: r.role, year: +r.start_year, end: +r.end_year || null, cur, tech: TECH.has(r.category) });
     });
     const pts = [...seen.values()].sort((a, b) => a.year - b.year || a.name.localeCompare(b.name));
     if (!pts.length) return;
@@ -3435,7 +3715,7 @@
       svg.selectAll('circle').data(group).join('circle').attr('class', 'lin-mark').attr('r', r)
         .attr('cx', (p, i) => 1 + r + (i % cols) * step).attr('cy', (p, i) => 1 + r + Math.floor(i / cols) * step)
         .style('fill', tech ? 'var(--fp-ink)' : 'var(--fp-paper)').style('stroke', 'var(--fp-ink)')
-        .on('mousemove', (event, p) => showTip(el, event, p.name, [[null, null, `${p.role} (${p.year}${p.end ? `–${p.end}` : ''})`]]))
+        .on('mousemove', (event, p) => showTip(el, event, p.name, [[null, null, `${p.role} (${p.cur ? `since ${p.year}` : `${p.year}–${p.end || '?'}`})`]]))
         .on('mouseleave', () => hideTip(el));
     });
   }
@@ -3532,18 +3812,55 @@
   function drawTree() {
     const el = document.getElementById('ch-tree');
     const lg = document.getElementById('lg-tree');
-    const startKey = () => { legend(lg, [['FHL core scientist', FILL.solid], ['Other', FILL.open]]); lineage = null; };
-    if (!state(el, ['lineage', 'lineage_people'])) { startKey(); return; }
-    const inferred = (l) => l.source === 'Co-authorship';
-    const links = dash.data('lineage').data.filter((l) => l.student !== l.advisor && (treeLinks === 'all' || !inferred(l)))
-      .map((l) => ({ ...l }));
+    const live = document.getElementById('tree-live');
+    const setLive = (t) => { if (live) live.textContent = t; };
+    const startKey = () => { legend(lg, [[`FHL core scientist (C${coreLevel})`, FILL.solid], ['Other', FILL.open]]); lineage = null; };
+    if (!state(el, ['lineage', 'lineage_people'])) { startKey(); setLive(''); return; }
     const info = new Map(dash.data('lineage_people').data.map((r) => [r.name, r]));
-    const names = [...new Set(links.flatMap((l) => [l.advisor, l.student]))].filter((n) => info.has(n) && info.get(n).year !== '' && info.get(n).year != null);
-    const keep = new Set(names);
-    const L = links.filter((l) => keep.has(l.advisor) && keep.has(l.student));
-    const isFhl = (n) => { const v = info.get(n).fhl; return v === true || String(v) === 'True' || String(v) === 'true'; };
+    const dated = (n) => info.has(n) && info.get(n).year !== '' && info.get(n).year != null;
+    const LV = { L1: 1, L2: 2, L3: 3, L4: 4 };
+    // Every link at every evidence level, with or without an FHL tie: the loosest set. The layout is computed on it alone,
+    // so moving the slider, picking a core-scientist level or the FHL-tie filter shows and hides marks and lines that stay
+    // in place, and the layout is computed once.
+    const ALL = dash.data('lineage').data.filter((l) => l.student !== l.advisor && dated(l.advisor) && dated(l.student))
+      .map((l) => ({ ...l, lv: LV[l.level] || (l.source === 'Co-authorship' ? 2 : 1) }));
+    const names = [...new Set(ALL.flatMap((l) => [l.advisor, l.student]))];
+    const yes = (v) => v === true || /^(yes|true)$/i.test(String(v));
+    const counted = (l) => !l.colleague && (l.counts_as_student != null && l.counts_as_student !== ''
+      ? yes(l.counts_as_student) : l.lv <= 2 && !isCommittee(l) && l.source !== 'Course page');
+    // The links shown: those at or below the slider's level, and with the filter on, only those with an FHL tie.
+    const L = ALL.filter((l) => l.lv <= treeLevel && (!treeTie || yes(l.fhl_tie)));
+    // Colleagues (L3), read only once the slider reaches L3: pairs of people in the network with at least two shared
+    // FHL papers. Shared FHL papers are themselves a tie to FHL, so the filter keeps them.
+    let C = [], collState = 'off';
+    if (treeLevel >= 3) {
+      const cd = dash.data('colleagues');
+      collState = cd.status;
+      if (cd.status === 'ok') {
+        const inNet = new Set(names);
+        C = cd.data.filter((r) => r.a !== r.b && inNet.has(r.a) && inNet.has(r.b)).map((r) => {
+          const [a, b] = +info.get(r.a).year <= +info.get(r.b).year ? [r.a, r.b] : [r.b, r.a];
+          return { advisor: a, student: b, colleague: true, lv: 3, n: +r.n_shared || 0, first: r.first_year, last: r.last_year };
+        });
+      }
+    }
+    const shown = [...L, ...C];
+    const visible = new Set(shown.flatMap((l) => [l.advisor, l.student]));
+    // FHL core scientists at the level chosen (C1, the default, as in Table I; C2 and C3 add routes).
+    const coreOf = (n) => { const r = info.get(n) || {}; const c = String(r.core_level || '');
+      return /^C[123]$/.test(c) ? +c[1] : yes(r.fhl) ? 1 : 0; };
+    const isFhl = (n) => { const c = coreOf(n); return c > 0 && c <= coreLevel; };
+    const why = new Map();
+    if (dash.data('core_levels').status === 'ok') dash.data('core_levels').data.forEach((r) => { if (r.network_name) why.set(r.network_name, r); });
     const teachersOf = d3.group(L, (l) => l.student), studentsOf = d3.group(L, (l) => l.advisor);
-    const nStudents = (n) => (studentsOf.get(n) || []).length;
+    const colleaguesOf = d3.group(C.flatMap((l) => [[l.advisor, l], [l.student, l]]), ([n]) => n);
+    const nStudents = (n) => (studentsOf.get(n) || []).filter(counted).length;
+    // Live counts for the state shown, in the caption.
+    const nStud = L.filter(counted).length, nCore = [...visible].filter(isFhl).length;
+    setLive(`As shown: ${f(visible.size)} people (${f(nCore)} of them FHL core scientists at level C${coreLevel}${coreLevel === 1 ? ', the default level' : ''}) and ${f(shown.length)} links`
+      + `${C.length ? `, ${f(C.length)} of them between colleagues` : ''}; ${f(nStud)} links count as students`
+      + `${treeTie ? ', counting only links with an FHL tie' : ''}.`
+      + `${collState === 'loading' ? ' The colleague pairs (L3) are still loading.' : collState === 'error' || collState === 'missing' ? ' The colleague pairs (L3) could not be loaded.' : ''}`);
 
     const ph = phone(); // on a phone the network fits the screen's width, with fewer and smaller names
     const width = treeForceW != null ? treeForceW : Math.max(260, el.clientWidth), drawW = ph ? width : Math.max(width, 760);
@@ -3554,54 +3871,60 @@
     // Early generations are few, so the years before 1950 take a narrow strip at the left.
     const x = d3.scaleLinear([y0, 1950, y1], [m.left, m.left + (drawW - m.left - m.right) * 0.16, drawW - m.right]);
 
-    // Each connected group gets its own band, largest first; within it people start in teacher-then-students order,
-    // and the force layout untangles them from there.
+    // The layout, on the loosest set: each connected group gets its own band, largest first; within it people start in
+    // teacher-then-students order, and the force layout untangles them from there. Marks are sized for the most students
+    // anyone can show, so a mark drawn smaller at a stricter setting never overlaps its neighbors.
+    const allTeachers = d3.group(ALL, (l) => l.student), allStudents = d3.group(ALL, (l) => l.advisor);
+    const allCounted = (n) => (allStudents.get(n) || []).filter(counted).length;
     const comp = new Map(names.map((n) => [n, n]));
     const root = (n) => { while (comp.get(n) !== n) { comp.set(n, comp.get(comp.get(n))); n = comp.get(n); } return n; };
-    L.forEach((l) => { const a = root(l.advisor), b = root(l.student); if (a !== b) comp.set(b, a); });
+    ALL.forEach((l) => { const a = root(l.advisor), b = root(l.student); if (a !== b) comp.set(b, a); });
     const groups = d3.groups(names, root).sort((a, b) => b[1].length - a[1].length || d3.ascending(a[0], b[0]));
     const yearOf = (n) => +info.get(n).year;
     const order = [];
     groups.forEach(([, ms]) => {
       const seen = new Set();
       const visit = (n) => { if (seen.has(n)) return; seen.add(n); order.push(n);
-        (studentsOf.get(n) || []).map((l) => l.student).sort((a, b) => yearOf(a) - yearOf(b)).forEach(visit); };
-      ms.filter((n) => !teachersOf.has(n)).sort((a, b) => yearOf(a) - yearOf(b)).forEach(visit);
+        (allStudents.get(n) || []).map((l) => l.student).sort((a, b) => yearOf(a) - yearOf(b)).forEach(visit); };
+      ms.filter((n) => !allTeachers.has(n)).sort((a, b) => yearOf(a) - yearOf(b)).forEach(visit);
       ms.forEach(visit);
     });
+    const radius = (k) => (ph ? 1.8 + Math.sqrt(k) * 0.8 : 2.6 + Math.sqrt(k) * 1.25);
     const slot = new Map(order.map((n, i) => [n, m.top + ((i + 0.5) / order.length) * (height - m.top - m.bottom)]));
-    const nodes = names.map((n) => ({ id: n, x: x(yearOf(n)), y: slot.get(n), y0: slot.get(n), fx0: x(yearOf(n)),
-      r: ph ? 1.8 + Math.sqrt(nStudents(n)) * 0.8 : 2.6 + Math.sqrt(nStudents(n)) * 1.25 }));
+    const nodes = names.map((n) => ({ id: n, x: x(yearOf(n)), y: slot.get(n), y0: slot.get(n), fx0: x(yearOf(n)), r: radius(allCounted(n)) }));
     if (ph) nodes.forEach((d) => { d.fx = d.fx0; }); // on a phone's short time axis, crowding resolves up and down only
     const byId = new Map(nodes.map((d) => [d.id, d]));
-    const linkKind = (l) => (inferred(l) ? 'inferred' : l.source === 'Graduate committee' ? 'committee' : 'documented');
-    // Line entries in the key, for the kinds of link the network has.
-    const LINE_KEYS = [['documented', 'Documented advisor or lab', ''], ['committee', 'Thesis or graduate committee', '1 2.5'], ['inferred', 'Inferred from co-authorship', '4 2.5']]
-      .filter(([k]) => L.some((l) => linkKind(l) === k));
+    const linkKind = (l) => (l.colleague ? 'colleague' : l.lv === 2 ? 'inferred' : l.lv === 4 ? 'ack' : isCommittee(l) ? 'committee' : 'documented');
+    // Line entries in the key, for the kinds of link shown.
+    const LINE_KEYS = [['documented', 'Documented (L1)', ''], ['committee', 'Graduate committee (L1)', '5 2 1 2'],
+      ['inferred', 'Inferred from co-authorship (L2)', '3 2'], ['colleague', 'Colleagues (L3)', ''], ['ack', 'Acknowledged help (L4)', '1 2']]
+      .filter(([k]) => shown.some((l) => linkKind(l) === k));
     const drawKey = () => { // the key: marks, then the kinds of line, then the roles
       startKey();
-      LINE_KEYS.forEach(([, name, dash_]) => {
+      LINE_KEYS.forEach(([k, name, dash_]) => {
         const sp = document.createElement('span');
         sp.innerHTML = `<svg viewBox="0 0 22 10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="currentColor"
-        stroke-width="1.2" stroke-dasharray="${dash_}"/></svg>`;
+        stroke-width="${k === 'colleague' ? 0.6 : 1.2}" stroke-dasharray="${dash_}"${k === 'colleague' ? ' style="stroke: var(--fp-ink-2)"' : ''}/></svg>`;
         sp.append(document.createTextNode(name));
         lg.appendChild(sp);
       });
       ROLE_KEYS.forEach(([, name]) => { const sp = document.createElement('span'); sp.className = 'role'; sp.append(document.createTextNode(name)); lg.appendChild(sp); });
     };
-    // Role entries in the key: who the junior person was (from lab rosters and profiles).
+    // Role entries in the key: who the junior person was. Lab team members and course ties are drawn but not counted.
+    const ROLE = { 'graduate advisor': 'students', 'research mentor': 'students', 'post-doc supervisor': 'postdocs', 'lab team': 'techs', 'taught at FHL': 'course' };
     const roleOf = (l) => {
-      if (l.source === 'Graduate committee') return null;
+      if (l.colleague || isCommittee(l)) return null;
+      if (l.role_class) return ROLE[l.role_class] || null;
       const r = String(l.relationship || '');
       if (/postdoc/i.test(r)) return 'postdocs';
       if (/technician|staff scientist|research assistant|research associate|team member|lab manager/i.test(r)) return 'techs';
-      return 'students';
+      return l.source === 'Course page' ? 'course' : 'students';
     };
-    const ROLE_KEYS = [['role:students', 'Students and trainees'], ['role:postdocs', 'Postdocs'], ['role:techs', 'Technicians and staff']]
+    const ROLE_KEYS = [['role:students', 'Students and mentees'], ['role:postdocs', 'Postdocs'], ['role:techs', 'Lab team (not counted)'], ['role:course', 'Course ties (not counted)']]
       .filter(([k]) => L.some((l) => roleOf(l) === k.slice(5)));
     const idx = new Map(names.map((n, i) => [n, i]));
     const lay = { ph, top: m.top, bottom: m.bottom, height, nodes: nodes.map((d) => [d.x, d.y, d.y0, d.fx0, d.r, d.fx == null ? null : d.fx]),
-      links: L.map((l) => [idx.get(l.advisor), idx.get(l.student)]) };
+      links: ALL.map((l) => [idx.get(l.advisor), idx.get(l.student)]) };
     const layKey = JSON.stringify(lay);
     treeWant = layKey; treeWantW = width;
     let ys = treeLayouts.get(layKey);
@@ -3626,6 +3949,9 @@
       keepTreeLayout(layKey, ys);
     }
     nodes.forEach((d, i) => { d.x = d.fx0; d.y = ys[i]; });
+    // Only the people on a link shown are drawn, each sized for the students counted among the links shown.
+    const vnodes = nodes.filter((d) => visible.has(d.id));
+    vnodes.forEach((d) => { d.rd = Math.min(d.r, radius(nStudents(d.id))); });
     drawKey();
     const { svg } = svgFor(el, height, width);
     svg.attr('viewBox', `0 0 ${drawW} ${height}`).attr('width', drawW > width ? drawW : '100%');
@@ -3640,37 +3966,40 @@
     safely(document.getElementById('ch-tree-staff'), () => drawStaffStrip());
 
     const path = (l) => d3.linkHorizontal()({ source: [byId.get(l.advisor).x, byId.get(l.advisor).y], target: [byId.get(l.student).x, byId.get(l.student).y] });
-    const lk = svg.append('g').selectAll('path').data(L).join('path')
-      .attr('class', (l) => `lin-link ${inferred(l) ? 'inferred' : ''} ${l.source === 'Graduate committee' ? 'committee' : ''}`).attr('d', path);
-    const nd = svg.append('g').selectAll('g').data(nodes).join('g').attr('class', 'lin-node').attr('data-name', (d) => d.id)
+    // colleagues first, so the mentoring lines sit over them
+    const lk = svg.append('g').selectAll('path').data([...C, ...L]).join('path')
+      .attr('class', (l) => `lin-link ${linkKind(l)}`).attr('d', path);
+    const nd = svg.append('g').selectAll('g').data(vnodes).join('g').attr('class', 'lin-node').attr('data-name', (d) => d.id)
       .attr('transform', (d) => `translate(${d.x},${d.y})`);
     nd.each(function (d) {
       const g = d3.select(this);
-      if (isFhl(d.id)) g.append('rect').attr('class', 'lin-mark fhl').attr('x', -d.r).attr('y', -d.r).attr('width', 2 * d.r).attr('height', 2 * d.r);
-      else g.append('circle').attr('class', 'lin-mark other').attr('r', d.r);
+      if (isFhl(d.id)) g.append('rect').attr('class', 'lin-mark fhl').attr('x', -d.rd).attr('y', -d.rd).attr('width', 2 * d.rd).attr('height', 2 * d.rd);
+      else g.append('circle').attr('class', 'lin-mark other').attr('r', d.rd);
     });
     // Names for the most prominent people (students in the network, FHL papers, FHL core scientists first), set into the
     // free space: beside the mark, above or below it, or popped out with a leader line, never over another name or mark.
+    // Names of FHL core scientists at the level chosen are bold.
     const papers = new Map(dash.data('people').status === 'ok' ? dash.data('people').data.map((r) => [r.name, +r.fhl_works]) : []);
     const prominence = (d) => nStudents(d.id) * 3 + (teachersOf.get(d.id) || []).length + Math.min(30, papers.get(d.id) || 0) / 3 + (isFhl(d.id) ? 2 : 0);
-    const placed = nodes.map((d) => ({ x0: d.x - d.r - 1, x1: d.x + d.r + 1, y0: d.y - d.r - 1, y1: d.y + d.r + 1 }));
+    const placed = vnodes.map((d) => ({ x0: d.x - d.rd - 1, x1: d.x + d.rd + 1, y0: d.y - d.rd - 1, y1: d.y + d.rd + 1 }));
     const free = (b) => b.x0 >= 2 && b.x1 <= drawW - 2 && b.y0 >= m.top - 4 && b.y1 <= height - 2
       && !placed.some((p) => b.x0 < p.x1 && b.x1 > p.x0 && b.y0 < p.y1 && b.y1 > p.y0);
     const labels = svg.append('g');
-    const ranked = nodes.filter((d) => prominence(d) >= 3).sort((a, b) => prominence(b) - prominence(a) || d3.ascending(a.id, b.id));
+    const ranked = vnodes.filter((d) => prominence(d) >= 3).sort((a, b) => prominence(b) - prominence(a) || d3.ascending(a.id, b.id));
     let nLabels = 0;
     for (const d of ranked) {
       if (nLabels >= (ph ? 40 : 90)) break;
-      const hub = nStudents(d.id) >= 3, w = d.id.length * (hub ? 6.1 : 5.5) * (ph ? 0.88 : 1) + 3, h = ph ? 11 : 12;
-      const spots = [[d.r + 3, 0, 'start'], [-d.r - 3, 0, 'end'], [d.r + 1, -d.r - 7, 'start'], [d.r + 1, d.r + 7, 'start'],
-        [-d.r - 1, -d.r - 7, 'end'], [-d.r - 1, d.r + 7, 'end']];
-      [14, -14, 24, -24, 36, -36].forEach((dy) => { spots.push([d.r + 10, dy, 'start', true]); spots.push([-d.r - 10, dy, 'end', true]); });
+      const hub = isFhl(d.id), w = d.id.length * (hub ? 6.1 : 5.5) * (ph ? 0.88 : 1) + 3, h = ph ? 11 : 12;
+      const r = d.rd;
+      const spots = [[r + 3, 0, 'start'], [-r - 3, 0, 'end'], [r + 1, -r - 7, 'start'], [r + 1, r + 7, 'start'],
+        [-r - 1, -r - 7, 'end'], [-r - 1, r + 7, 'end']];
+      [14, -14, 24, -24, 36, -36].forEach((dy) => { spots.push([r + 10, dy, 'start', true]); spots.push([-r - 10, dy, 'end', true]); });
       for (const [dx, dy, anchor, leader] of spots) {
         const x0 = anchor === 'start' ? d.x + dx : d.x + dx - w;
         const b = { x0, x1: x0 + w, y0: d.y + dy - h / 2, y1: d.y + dy + h / 2 };
         if (!free(b)) continue;
         placed.push(b); nLabels += 1;
-        if (leader) labels.append('line').attr('class', 'lin-leader').attr('x1', d.x + Math.sign(dx) * d.r).attr('y1', d.y)
+        if (leader) labels.append('line').attr('class', 'lin-leader').attr('x1', d.x + Math.sign(dx) * r).attr('y1', d.y)
           .attr('x2', d.x + dx - Math.sign(dx) * 2).attr('y2', d.y + dy);
         labels.append('text').attr('class', `lin-label ${hub ? 'hub' : 'minor'}`).attr('x', d.x + dx).attr('y', d.y + dy)
           .attr('dy', '0.35em').attr('text-anchor', anchor).text(d.id);
@@ -3679,31 +4008,35 @@
     }
     const focusLabels = svg.append('g');
 
-    // Following a lineage: everyone this person learned from (and their teachers), and everyone who learned from them.
+    // Following a lineage: everyone this person learned from (and their teachers), and everyone who learned from them,
+    // with their colleagues when the slider shows colleagues.
     const walk = (start, next) => { const seen = new Set([start]), todo = [start];
       while (todo.length) { const n = todo.pop(); (next(n) || []).forEach((k) => { if (!seen.has(k)) { seen.add(k); todo.push(k); } }); }
       return seen; };
+    const vById = new Map(vnodes.map((d) => [d.id, d]));
     const focus = (name) => {
-      if (!byId.has(name)) return;
+      if (!vById.has(name)) return;
       const up = walk(name, (n) => (teachersOf.get(n) || []).map((l) => l.advisor));
       const down = walk(name, (n) => (studentsOf.get(n) || []).map((l) => l.student));
-      const on = new Set([...up, ...down]);
-      const onLink = (l) => (up.has(l.student) && up.has(l.advisor)) || (down.has(l.advisor) && down.has(l.student));
+      const peers = (colleaguesOf.get(name) || []).map(([, l]) => (l.advisor === name ? l.student : l.advisor));
+      const on = new Set([...up, ...down, ...peers]);
+      const onLink = (l) => (l.colleague ? l.advisor === name || l.student === name
+        : (up.has(l.student) && up.has(l.advisor)) || (down.has(l.advisor) && down.has(l.student)));
       lk.classed('on', onLink).classed('off', (l) => !onLink(l));
       nd.classed('off', (d) => !on.has(d.id)).classed('self', (d) => d.id === name);
       labels.attr('opacity', 0.15);
       // Names beside each mark, moved up or down (with a leader line) where they would overlap.
       const boxes = [], spots = [];
-      let pool = nodes.filter((d) => on.has(d.id)).sort((a, b) => a.x - b.x || a.y - b.y);
+      let pool = vnodes.filter((d) => on.has(d.id)).sort((a, b) => a.x - b.x || a.y - b.y);
       if (ph) {
-        const direct = new Set([name, ...(teachersOf.get(name) || []).map((l) => l.advisor), ...(studentsOf.get(name) || []).map((l) => l.student)]);
+        const direct = new Set([name, ...(teachersOf.get(name) || []).map((l) => l.advisor), ...(studentsOf.get(name) || []).map((l) => l.student), ...peers]);
         pool = pool.filter((d) => direct.has(d.id)).sort((a, b) => (b.id === name) - (a.id === name) || prominence(b) - prominence(a)).slice(0, 25);
-        pool.forEach((d) => boxes.push({ x0: d.x - d.r - 1, x1: d.x + d.r + 1, y0: d.y - d.r - 1, y1: d.y + d.r + 1 }));
+        pool.forEach((d) => boxes.push({ x0: d.x - d.rd - 1, x1: d.x + d.rd + 1, y0: d.y - d.rd - 1, y1: d.y + d.rd + 1 }));
       }
       pool.forEach((d) => {
         const w = d.id.length * (ph ? 5 : 5.6) + 4;
-        const left = ph && d.x + d.r + 3 + w > drawW - 2; // on a phone, names that would run off the right edge go to the left
-        const x0 = left ? d.x - d.r - 3 - w : d.x + d.r + 3;
+        const left = ph && d.x + d.rd + 3 + w > drawW - 2; // on a phone, names that would run off the right edge go to the left
+        const x0 = left ? d.x - d.rd - 3 - w : d.x + d.rd + 3;
         for (const dy of [0, 11, -11, 22, -22, 33, -33, 44, -44, 55, -55]) {
           const bx = { x0, x1: x0 + w, y0: d.y + dy - 6, y1: d.y + dy + 6 };
           if (!boxes.some((b) => bx.x0 < b.x1 && bx.x1 > b.x0 && bx.y0 < b.y1 && bx.y1 > b.y0)) { boxes.push(bx); spots.push({ d, y: d.y + dy, left }); return; }
@@ -3712,30 +4045,42 @@
       });
       const side = (p) => (p.left ? -1 : 1);
       focusLabels.selectAll('line').data(spots.filter((p) => p.y !== p.d.y)).join('line').attr('class', 'lin-leader')
-        .attr('x1', (p) => p.d.x + side(p) * p.d.r).attr('y1', (p) => p.d.y).attr('x2', (p) => p.d.x + side(p) * (p.d.r + 3)).attr('y2', (p) => p.y);
+        .attr('x1', (p) => p.d.x + side(p) * p.d.rd).attr('y1', (p) => p.d.y).attr('x2', (p) => p.d.x + side(p) * (p.d.rd + 3)).attr('y2', (p) => p.y);
       focusLabels.selectAll('text').data(spots).join('text')
-        .attr('class', (p) => `lin-label ${p.d.id === name ? 'self' : ''}`)
-        .attr('x', (p) => p.d.x + side(p) * (p.d.r + 4)).attr('y', (p) => p.y).attr('dy', '0.35em')
+        .attr('class', (p) => `lin-label ${p.d.id === name ? 'self' : isFhl(p.d.id) ? 'hub' : ''}`)
+        .attr('x', (p) => p.d.x + side(p) * (p.d.rd + 4)).attr('y', (p) => p.y).attr('dy', '0.35em')
         .attr('text-anchor', (p) => (p.left ? 'end' : null)).text((p) => p.d.id);
     };
-    if (keyFilter && !['fhl', 'other', ...LINE_KEYS.map(([k]) => k), ...ROLE_KEYS.map(([k]) => k)].includes(keyFilter)) keyFilter = null;
+    const keyParts = ['fhl', 'other', ...LINE_KEYS.map(([k]) => k), ...ROLE_KEYS.map(([k]) => k)];
+    if (keyFilter && !keyParts.includes(keyFilter)) keyFilter = null;
     const clear = () => { lk.classed('on', false).classed('off', false); nd.classed('off', false).classed('self', false);
       labels.attr('opacity', 1); focusLabels.selectAll('*').remove(); };
     const pinned = () => lineage && lineage.pinned;
-    const delaunay = d3.Delaunay.from(nodes, (d) => d.x, (d) => d.y);
+    const delaunay = d3.Delaunay.from(vnodes, (d) => d.x, (d) => d.y);
+    // Why a person counts as an FHL core scientist, for the hover: their level and the reason with its source.
+    const LEVEL_WORD = { 1: 'the default level', 2: 'research site', 3: laterRecords() };
+    const coreLine = (n) => {
+      const c = coreOf(n);
+      if (!c) return [];
+      const r = why.get(n), reason = r && r.core_reason ? ` ${r.core_reason}` : '';
+      return [[null, null, c <= coreLevel ? `Why an FHL core scientist (C${c}, ${LEVEL_WORD[c]}):${reason || ' see Table I.'}`
+        : `An FHL core scientist at level C${c} (${LEVEL_WORD[c]}), not marked at C${coreLevel}.${reason}`]];
+    };
     svg.on('mousemove', (event) => {
       const [px, py] = d3.pointer(event, svg.node());
-      const d = nodes[delaunay.find(px, py)];
+      const d = vnodes[delaunay.find(px, py)];
       if (!d || Math.hypot(d.x - px, d.y - py) > 14) { rest(); hideTip(el); return; }
       focus(d.id);
-      const nfo = info.get(d.id);
-      showTip(el, event, d.id, [[null, null, `${isFhl(d.id) ? 'FHL core scientist' : 'In the mentoring network'}; career began about ${nfo.year} (${nfo.year_basis})`],
+      const nfo = info.get(d.id), ns = nStudents(d.id), kids = studentsOf.get(d.id) || [], peers = colleaguesOf.get(d.id) || [];
+      showTip(el, event, d.id, [[null, null, `${isFhl(d.id) ? `FHL core scientist (C${coreOf(d.id)})` : 'In the mentoring network'}; career began about ${nfo.year} (${nfo.year_basis})`],
+        ...coreLine(d.id),
         ...(teachersOf.get(d.id) || []).map((l) => [null, null, `Taught by ${l.advisor}: ${how(l, 'mentor')}`]),
-        ...((studentsOf.get(d.id) || []).length ? [[null, null, `${f(nStudents(d.id))} student${nStudents(d.id) === 1 ? '' : 's'} here: ${(studentsOf.get(d.id) || []).slice(0, 6).map((l) => l.student).join(', ')}${nStudents(d.id) > 6 ? ', …' : ''}`]] : [])]);
+        ...(kids.length ? [[null, null, `${f(ns)} student${ns === 1 ? '' : 's'} counted${kids.length > ns ? ` (and ${f(kids.length - ns)} other link${kids.length - ns === 1 ? '' : 's'}: lab team, courses, committees or acknowledged help)` : ''}: ${kids.slice(0, 6).map((l) => l.student).join(', ')}${kids.length > 6 ? ', …' : ''}`]] : []),
+        ...(peers.length ? [[null, null, `Colleagues (at least two distinct shared FHL works): ${peers.slice(0, 5).map(([, l]) => `${l.advisor === d.id ? l.student : l.advisor} (${f(l.n)})`).join(', ')}${peers.length > 5 ? ', …' : ''}`]] : [])]);
     }).on('mouseleave', () => { hideTip(el); rest(); })
       .on('click', (event) => {
         const [px, py] = d3.pointer(event, svg.node());
-        const d = nodes[delaunay.find(px, py)];
+        const d = vnodes[delaunay.find(px, py)];
         const near = d && Math.hypot(d.x - px, d.y - py) <= 14;
         lineage.pinned = near && lineage.pinned !== d.id ? d.id : null;
         lineage.syncKey(); rest();
@@ -3746,12 +4091,12 @@
       if (!keyFilter) { clear(); return; }
       clear();
       if (keyFilter === 'fhl' || keyFilter === 'other') {
-        const on = new Set(nodes.filter((d) => isFhl(d.id) === (keyFilter === 'fhl')).map((d) => d.id));
+        const on = new Set(vnodes.filter((d) => isFhl(d.id) === (keyFilter === 'fhl')).map((d) => d.id));
         nd.classed('off', (d) => !on.has(d.id));
         lk.classed('off', (l) => !(on.has(l.advisor) && on.has(l.student)));
       } else {
         const match = keyFilter.startsWith('role:') ? (l) => roleOf(l) === keyFilter.slice(5) : (l) => linkKind(l) === keyFilter;
-        const on = new Set(L.filter(match).flatMap((l) => [l.advisor, l.student]));
+        const on = new Set(shown.filter(match).flatMap((l) => [l.advisor, l.student]));
         lk.classed('on', match).classed('off', (l) => !match(l));
         nd.classed('off', (d) => !on.has(d.id));
       }
@@ -3759,7 +4104,6 @@
     };
     const rest = () => { if (pinned()) focus(lineage.pinned); else applyKey(); };
     // The key works as a filter while no one is searched or pinned.
-    const keyParts = ['fhl', 'other', ...LINE_KEYS.map(([k]) => k), ...ROLE_KEYS.map(([k]) => k)];
     const keySpans = [...lg.querySelectorAll(':scope > span')];
     const syncKey = () => {
       const locked = !!(lineage && lineage.pinned);
@@ -3779,7 +4123,7 @@
       sp.addEventListener('click', pick);
       sp.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
-    lineage = { focus, clear, names, pinned: null, rest, syncKey };
+    lineage = { focus, clear, names: vnodes.map((d) => d.id), pinned: null, rest, syncKey };
     treeDrawn = layKey;
     applyFind(false);
   }
@@ -3867,36 +4211,42 @@
       btn.setAttribute('aria-expanded', String(open)); act.textContent = open ? (fig.tagName === 'FIGURE' ? 'Hide figure' : 'Hide') : 'Show';
     });
   });
-  // Four tabs: the report, the chronicle of the station (section IX), science and society (section X: discoveries, economic
-  // contribution, classes, staff, artists) and the technical methods (section XI). The address picks the tab (#history,
-  // #hist-…, #land and #chronicle show the chronicle; #science, #arch-…, #disc…, #econ… and #beyond… show science and
-  // society; #method and anything inside section XI show the methods), so links and the contents keep working.
+  // Five tabs: the report, the chronicle of the station (section IX), science (section X: discoveries, classes), society
+  // (section XI: economic contribution, staff, artists) and the technical methods (section XII). The address picks the tab (#history,
+  // #hist-…, #land and #chronicle show the chronicle; #science, #disc… and #arch-classes show science; #society, #econ…,
+  // #beyond…, #arch-staff and #arch-artists show society; #method and anything inside section XII show the methods), so
+  // links and the contents keep working. An address resolves by the element it names first, so the Aequorin and GFP
+  // chain (#econ-chain, #ch-econ-gfp and the rest, inside the discoveries) opens the Science tab despite its prefix.
   const fpRoot = document.getElementById('fhl-profile');
   // The tabs whose figures drawAll drew while they were hidden (and so at the wrong width); opening one redraws.
   const drawnHidden = new Set();
   let drawnOnce = false; // showTab can run before the first draw, when the economic figures' constants do not exist yet
   let drawnTab = null; // the tab showing when the figures were last drawn (or, opened at the same width, kept as drawn)
-  // The width and layout at which the chronicle's and science and society's figures were last drawn while their tab showed
+  // The width and layout at which the chronicle's, science's and society's figures were last drawn while their tab showed
   // (null: drawn hidden since, so they are drawn again when the tab is opened).
-  const shownAt = { chronicle: null, science: null };
+  const shownAt = { chronicle: null, science: null, society: null };
+  const KEPT_TABS = ['chronicle', 'science', 'society']; // the tabs whose figures are always drawn, and kept when reopened
   const viewKey = () => `${document.documentElement.clientWidth} ${phone()}`;
   const markShown = (incomplete = false) => {
     const t = currentTab(), k = incomplete ? null : viewKey();
-    shownAt.chronicle = t === 'chronicle' ? k : null; shownAt.science = t === 'science' ? k : null;
+    KEPT_TABS.forEach((x) => { shownAt[x] = t === x ? k : null; });
   };
-  const tabOfEl = (t) => (t.closest('#history') ? 'chronicle' : t.closest('#science') ? 'science' : t.closest('#method') ? 'methods' : 'report');
+  const tabOfEl = (t) => (t.closest('#history') ? 'chronicle' : t.closest('#science') ? 'science' : t.closest('#society') ? 'society' : t.closest('#method') ? 'methods' : 'report');
   const tabOfHash = (h) => {
     const id = decodeURIComponent((h || '').slice(1));
     const t = id && document.getElementById(id);
     if (t) return tabOfEl(t);
-    return /^#(history|hist-|era-|land|chronicle)/.test(h || '') ? 'chronicle' : /^#(science|arch-|disc|econ|beyond)/.test(h || '') ? 'science' : /^#method/.test(h || '') ? 'methods' : 'report';
+    return /^#(history|hist-|era-|land|chronicle)/.test(h || '') ? 'chronicle' : /^#(society|soc-|econ|beyond|arch-staff|arch-artists)/.test(h || '') ? 'society'
+      : /^#(science|sci-|arch-|disc)/.test(h || '') ? 'science' : /^#method/.test(h || '') ? 'methods' : 'report';
   };
-  const currentTab = () => (fpRoot.classList.contains('tab-chronicle') ? 'chronicle' : fpRoot.classList.contains('tab-science') ? 'science' : fpRoot.classList.contains('tab-methods') ? 'methods' : 'report');
+  const currentTab = () => (fpRoot.classList.contains('tab-chronicle') ? 'chronicle' : fpRoot.classList.contains('tab-science') ? 'science'
+    : fpRoot.classList.contains('tab-society') ? 'society' : fpRoot.classList.contains('tab-methods') ? 'methods' : 'report');
   let pendingTarget = (location.hash || '').length > 1; // a link into the page, followed once its target is drawn
   const showTab = (tab) => {
-    const sci = tab === 'science';
+    const sci = tab === 'science', soc = tab === 'society';
     fpRoot.classList.toggle('tab-chronicle', tab === 'chronicle');
     fpRoot.classList.toggle('tab-science', sci);
+    fpRoot.classList.toggle('tab-society', soc);
     fpRoot.classList.toggle('tab-methods', tab === 'methods');
     document.querySelectorAll('.fp-tabs a').forEach((a) => (a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     if (drawnHidden.has(tab) && typeof redrawIn === 'function') redrawIn(tab);
@@ -3905,14 +4255,17 @@
       // since; if it never has, its figures would come out the same, so they are kept.
       if (document.documentElement.clientWidth !== drawnW || phone() !== drawnPhone || drawnMoved) redrawIn(tab); else drawnTab = tab;
     }
-    // The chronicle's and science and society's figures last drawn on screen at this width are left as they are.
-    if ((sci || tab === 'chronicle') && drawnOnce && shownAt[tab] === viewKey()) return;
-    if (sci && typeof drawArchive === 'function' && dash.data('staff').status === 'ok') drawArchive();
-    if (sci && drawnOnce) drawChronicleEcon();
-    if ((sci || tab === 'chronicle') && drawnOnce && typeof drawOverviews === 'function') {
-      // (drawOverviews draws both tabs' overviews; opening a tab draws its own, so the other tab's figures stay as drawn)
-      if (sci) safely(document.getElementById('ch-sci-ov'), drawSciOverview); else safely(document.getElementById('ch-hist-ov'), drawHistOverview);
-      shownAt[tab] = sci && dash.data('staff').status !== 'ok' ? null : viewKey();
+    // The chronicle's, science's and society's figures last drawn on screen at this width are left as they are.
+    if (KEPT_TABS.includes(tab) && drawnOnce && shownAt[tab] === viewKey()) return;
+    // the archive data each tab's lists and charts need (classes for science; staff for society)
+    const arch = sci ? 'classes' : soc ? 'staff' : null;
+    if (arch && typeof drawArchive === 'function' && dash.data(arch).status === 'ok') drawArchive(tab);
+    if ((sci || soc) && drawnOnce) drawChronicleEcon(tab);
+    if (KEPT_TABS.includes(tab) && drawnOnce && typeof drawOverviews === 'function') {
+      // (drawOverviews draws every tab's overview; opening a tab draws its own, so the other tabs' figures stay as drawn)
+      const [ovId, ovFn] = sci ? ['ch-sci-ov', drawSciOverview] : soc ? ['ch-soc-ov', drawSocOverview] : ['ch-hist-ov', drawHistOverview];
+      safely(document.getElementById(ovId), ovFn);
+      shownAt[tab] = arch && dash.data(arch).status !== 'ok' ? null : viewKey();
     }
   };
   // Open whatever folds the address points into (a folded figure, an era of the chronicle), then go there.
@@ -3931,21 +4284,31 @@
   // '#feedback' opens the feedback form over whichever tab is showing (its own script handles it), so it moves nothing here.
   window.addEventListener('hashchange', () => { if (location.hash === '#feedback') return; pendingTarget = false; showTab(tabOfHash(location.hash)); openTarget(); });
 
-  // The Science and society tab's directors and staff, classes, and artists in residence. Drawn with the rest, and again when the
-  // tab is opened, since the charts need the tab on screen to measure their width.
-  function drawArchive() {
+  // The Science tab's classes, and the Society tab's directors and staff and artists in residence. Drawn with the rest, and
+  // again when their tab is opened, since the charts need the tab on screen to measure their width. drawArchive('science')
+  // draws the classes alone, drawArchive('society') the staff and artists alone, drawArchive() all of them.
+  function drawArchive(part = null) {
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const srcLinks = (json) => { let a = []; try { a = JSON.parse(json || '[]'); } catch (e) { a = []; }
       const span = mk('span', 'srcs'); a.forEach((x, i) => { const l = mk('a', null, `[${i + 1}]`); l.href = x.url; l.target = '_blank'; l.rel = 'noopener'; l.title = x.title; l.setAttribute('aria-label', x.title || x.url); span.append(l); });
       return span; };
+    // a source cell: the source links, then a reader's report and its date (basis) when the row came from one
+    const srcCell = (r) => { const span = srcLinks(r.sources);
+        const basis = String(r.basis ?? '').split('; ').filter((b) => b && !/^https?:/.test(b)).join('; ');
+        if (basis) span.append(mk('span', 'basis', `${span.childNodes.length ? ' ' : ''}${basis}`));
+        return span; };
     const cellRow = (cells) => { const tr = mk('tr'); cells.forEach(([v, cls]) => { const td = mk('td', cls || null); if (v instanceof Node) td.append(v); else td.textContent = v ?? ''; tr.append(td); }); return tr; };
+    const sci = part !== 'society', soc = part !== 'science'; // the Science tab's parts; the Society tab's
     const STAFF_CATS = [['director', FILL.solid], ['associate or assistant director', FILL.cross], ['resident faculty', FILL.hatch], ['research faculty or staff scientist', FILL.dots]];
-    legend(document.getElementById('lg-staff'), STAFF_CATS.map(([k, fl]) => [k.replace(/^./, (c) => c.toUpperCase()), fl]));
+    if (soc) legend(document.getElementById('lg-staff'), STAFF_CATS.map(([k, fl]) => [k.replace(/^./, (c) => c.toUpperCase()), fl]));
     const sd = dash.data('staff');
-    if (sd.status === 'ok') {
-      const all = sd.data.map((r) => ({ ...r, start: +r.start_year || null, end: +r.end_year || null }));
+    if (soc && sd.status === 'ok') {
+      // current: on the January 2026 FHL People page (typed online, text on the site); basis: a reader's report and its date
+      const all = sd.data.map((r) => ({ ...r, start: +r.start_year || null, end: +r.end_year || null,
+        cur: r.current === true || String(r.current).toLowerCase() === 'true' }));
+      const years = (r) => (r.cur ? (r.start ? `since ${r.start}` : 'in post') : !r.start && !r.end ? 'not documented' : `${r.start || '?'}–${r.end || '?'}`);
       document.querySelectorAll('#arch-staff .cnt').forEach((e) => { e.textContent = `(${f(all.length)} posts)`; });
-      document.querySelector('#tbl-staff tbody').replaceChildren(...all.map((r) => cellRow([[`${r.start || '?'}–${r.end || ''}`, 'num'], [r.name], [r.role], [r.category], [srcLinks(r.sources)]])));
+      document.querySelector('#tbl-staff tbody').replaceChildren(...all.map((r) => cellRow([[years(r), 'num'], [r.name], [r.role], [r.category], [srcCell(r)]])));
       const elSt = document.getElementById('ch-staff');
       if (state(elSt, ['staff'])) {
         const rows = all.filter((r) => r.start && STAFF_CATS.some(([k]) => k === r.category))
@@ -3961,28 +4324,59 @@
           .attr('data-key', (d) => d.category.replace(/^./, (c) => c.toUpperCase()));
         g.append('text').attr('class', 'lbl').attr('x', lw - 6).attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 10.5).text((d) => d.name);
         g.append('rect').attr('class', 'mark').attr('x', (d) => x(d.start)).attr('y', 2).attr('height', rowH - 4)
-          .attr('width', (d) => x(Math.min(2026, Math.max(d.end || 0, d.start + 1))) - x(d.start))
+          .attr('width', (d) => x(d.cur ? 2026 : Math.min(2026, Math.max(d.end || 0, d.start + 1))) - x(d.start))
           .style('fill', (d) => (STAFF_CATS.find(([k]) => k === d.category) || [0, FILL.hatch])[1]);
-        g.filter((d) => !d.end).append('line').attr('class', 'sep').attr('x1', (d) => x(d.start + 1)).attr('x2', (d) => x(Math.min(2026, d.start + 6))).attr('y1', rowH / 2).attr('y2', rowH / 2);
-        g.on('mousemove', (event, d) => showTip(elSt, event, d.name, [[null, null, `${d.role} (${d.start}–${d.end || 'end not documented'})`]])).on('mouseleave', () => hideTip(elSt));
+        g.filter((d) => !d.end && !d.cur).append('line').attr('class', 'sep').attr('x1', (d) => x(d.start + 1)).attr('x2', (d) => x(Math.min(2026, d.start + 6))).attr('y1', rowH / 2).attr('y2', rowH / 2);
+        g.on('mousemove', (event, d) => showTip(elSt, event, d.name, [[null, null, d.cur ? `${d.role}, since ${d.start}: in post (FHL People page, January 2026)` : `${d.role} (${d.start}–${d.end || 'end not documented'})`]])).on('mouseleave', () => hideTip(elSt));
       }
     }
+    // Classes at work: photographs the chronicle shows (each opens larger; its chronicle entry is linked), credits below the row.
+    const CLS_PHOTOS = [['IMG016', 'Students board the launch Jestina for a class trip, 1922'],
+      ['IMG147', 'A boat trip of the first biomechanics course, 1979'], ['IMG166', 'Marine Biology students aboard the Centennial, 2011'],
+      ['IMG172', 'The Scientific Diving course, 2016'], ['IMG181', 'Marine Botany students bring in a dredge, 2021'],
+      ['IMG183', 'A dive-rescue drill in Marine Subtidal Ecology, 2022']];
+    const hi = dash.data('history_images'), he = dash.data('history_events'), pbox = document.getElementById('cls-photos');
+    if (sci && pbox && hi.status === 'ok') {
+      const imgs = new Map(hi.data.map((r) => [r.image_id, r]));
+      const evOf = new Map();
+      if (he.status === 'ok') he.data.forEach((r) => String(r.image_ids || '').split(';').forEach((id) => { if (!evOf.has(id)) evOf.set(id, r); }));
+      const shown = CLS_PHOTOS.map(([id, label]) => [imgs.get(id), label]).filter(([im]) => im);
+      pbox.replaceChildren(...shown.map(([im, label]) => {
+        const fig = mk('figure'); const img = mk('img'); img.loading = 'lazy'; img.src = thumbSrc(im); img.alt = im.alt || '';
+        img.tabIndex = 0; img.setAttribute('role', 'button'); img.title = 'Enlarge';
+        const open = () => zoom(im); img.addEventListener('click', open);
+        img.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
+        const cap = mk('figcaption', null, `${label}. `);
+        const ev = evOf.get(im.image_id);
+        if (ev) { const l = mk('a', null, 'Chronicle'); l.href = `#hist-${ev.id}`; l.title = ev.title; cap.append(l); }
+        fig.append(img, cap); return fig;
+      }));
+      const cr = document.getElementById('cls-photos-credits');
+      if (cr) cr.textContent = `Photographs, left to right: ${shown.map(([im]) => String(im.credit).replace(/\.\s*$/, '')).join('; ')}.`;
+    }
     const cd = dash.data('classes');
-    if (cd.status === 'ok') {
+    if (sci && cd.status === 'ok') {
       // Each record is one term; its courses are listed in it separated by " | ".
       const split = (t) => String(t || '').split(/\s+\|\s+/).map((x) => x.trim()).filter(Boolean);
       const notCourse = /no formal classes|\(cancell?ed\)|probably not held/i;
       const all = cd.data.map((r) => ({ ...r, year: +r.year, courses: split(r.title).filter((t) => !notCourse.test(t)).length }));
       document.querySelectorAll('#arch-classes .cnt').forEach((e) => { e.textContent = `(${f(d3.sum(all, (r) => r.courses))} course entries in ${f(all.length)} terms, ${f(new Set(all.map((r) => r.year)).size)} years)`; });
       const q = document.getElementById('cls-q');
+      // A course picked in the course chart lists exactly the terms its entries came from (q.course, kept while the search box
+      // still shows its name; its "terms" are "<year>: <term>" keys).
       const fill = () => {
         const term = q.value.trim().toLowerCase();
-        const hits = all.filter((r) => !term || `${r.course_code} ${r.title} ${r.instructors} ${r.tas} ${r.year}`.toLowerCase().includes(term));
-        document.getElementById('cls-count').textContent = `${f(hits.length)} of ${f(all.length)}`;
+        const pick = q.course && q.value === q.course.name ? q.course : null;
+        if (!pick) q.course = null;
+        let hits;
+        if (pick) hits = all.filter((r) => pick.terms.has(`${r.year}: ${r.term}`));
+        else hits = all.filter((r) => !term || `${r.course_code} ${r.title} ${r.instructors} ${r.tas} ${r.year}`.toLowerCase().includes(term));
+        document.getElementById('cls-count').textContent = `${f(hits.length)} of ${f(all.length)}${pick ? ` terms that taught ${pick.name}` : ''}`;
         document.querySelector('#tbl-classes tbody').replaceChildren(...hits.map((r) => cellRow([[String(r.year), 'num'], [r.term], [split(r.title).join('\n'), 'courses'],
-          [r.instructors], [r.tas], [+r.student_reports ? f(+r.student_reports) : '', 'num'], [srcLinks(r.sources)]])));
+          [r.instructors], [r.tas], [+r.student_reports ? f(+r.student_reports) : '', 'num'], [srcCell(r)]])));
       };
-      if (!q.dataset.wired) { q.addEventListener('input', fill); q.dataset.wired = '1'; }
+      if (!q.dataset.wired) { q.addEventListener('input', () => q.refill()); q.dataset.wired = '1'; }
+      q.refill = fill; // (the course chart calls it, so the table drawn last is the one filled)
       fill();
       const elCl = document.getElementById('ch-classes');
       if (state(elCl, ['classes'])) {
@@ -3999,13 +4393,13 @@
       }
     }
     const ap = dash.data('artist_programs'), ad = dash.data('artists');
-    if (ap.status === 'ok') {
+    if (soc && ap.status === 'ok') {
       const box = document.getElementById('art-programs'); box.classList.remove('dash-skeleton');
       const dl = mk('dl');
       ap.data.forEach((r) => { const dt = mk('dt', null, `${r.name} (${r.years})`); const dd = mk('dd', null, `${r.description} `); dd.append(srcLinks(r.sources)); dl.append(dt, dd); });
       box.replaceChildren(dl);
     }
-    if (ad.status === 'ok') {
+    if (soc && ad.status === 'ok') {
       document.querySelectorAll('#arch-artists .cnt').forEach((e) => { e.textContent = `(${f(ad.data.length)} artists and writers)`; });
       document.querySelector('#tbl-artists tbody').replaceChildren(...ad.data.map((r) => cellRow([[r.years], [r.name], [r.medium], [r.program], [r.works], [srcLinks(r.sources)]])));
       // Residents a year by kind of work: each counted in every documented year of their residency.
@@ -4030,7 +4424,7 @@
     }
     const ai = dash.data('art_images');
     const gal = document.getElementById('art-gallery');
-    if (gal && ai.status === 'ok') {
+    if (soc && gal && ai.status === 'ok') {
       gal.replaceChildren(...ai.data.map((im) => {
         const fig = mk('figure'); const img = mk('img'); img.loading = 'lazy'; img.src = thumbSrc(im); img.alt = im.alt || '';
         img.tabIndex = 0; img.setAttribute('role', 'button'); img.title = 'Enlarge';
@@ -4043,7 +4437,7 @@
     // What the classes taught: courses a decade by topic, one small panel per topic, in order of the share-weighted mean decade.
     const ct = dash.data('course_topics');
     const elCt = document.getElementById('ch-course-topics');
-    if (elCt && state(elCt, ['course_topics'])) {
+    if (sci && elCt && state(elCt, ['course_topics'])) {
       const rows = ct.data.map((r) => ({ decade: +r.decade, key: r.topic, n: +r.n }));
       const tot = d3.rollup(rows, (v) => d3.sum(v, (r) => r.n), (r) => r.decade);
       rows.forEach((r) => { r.total = tot.get(r.decade); r.share = r.n / r.total; });
@@ -4051,6 +4445,115 @@
       const order = [...peak.keys()].filter((k) => k !== 'Other or not named').sort((a, b) => peak.get(a) - peak.get(b));
       if (peak.has('Other or not named')) order.push('Other or not named');
       multiples(elCt, rows, order, { value: (r) => r.n, fmt: f, tip: (r) => `${f(r.n)} course${r.n === 1 ? '' : 's'} in the ${r.decade}s` });
+    }
+    // The courses over the years: one bar a course taught in two or more years, from its first to its last year, with a darker
+    // segment for each run of years taught, packed into lanes within its topic. Topics run in the order of the panels above;
+    // the longest-running courses are named on the chart. Faint columns mark years with no class records at all.
+    const cs = dash.data('course_spans');
+    const elCs = document.getElementById('ch-course-spans');
+    if (sci && elCs && state(elCs, ['course_spans'])) {
+      const ph = phone();
+      const runsOf = (s) => String(s || '').split(';').map((t) => t.trim()).filter(Boolean)
+        .map((t) => { const m = t.match(/(\d{4})(?:\s*-\s*(\d{4}))?/); return m ? [+m[1], +(m[2] || m[1])] : null; }).filter(Boolean);
+      const list = (s) => String(s ?? '').split(';').map((t) => t.trim()).filter(Boolean);
+      const courses = cs.data.map((r) => ({ name: String(r.course), topic: String(r.topic), first: +r.first, last: +r.last, n: +r.n_years,
+        runs: runsOf(r.runs), years: list(r.years).map(Number), instructors: list(r.instructors), others: list(r.other_titles),
+        terms: String(r.terms ?? '').split(' | ').map((t) => t.trim()).filter(Boolean) }))
+        .filter((c) => c.first && c.last);
+      const multi = courses.filter((c) => c.n >= 2);
+      const single = courses.length - multi.length;
+      const setTxt = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+      setTxt('cs-n-multi', f(multi.length)); setTxt('cs-n-single', f(single)); setTxt('cs-n-all', f(courses.length));
+      // topic order: as in the panels of courses a decade by topic (the share-weighted mean decade), else the mean first year
+      let order = [];
+      if (ct.status === 'ok') {
+        const rows = ct.data.map((r) => ({ decade: +r.decade, key: r.topic, n: +r.n }));
+        const tot = d3.rollup(rows, (v) => d3.sum(v, (r) => r.n), (r) => r.decade);
+        const peak = d3.rollup(rows, (v) => d3.sum(v, (r) => (r.n / tot.get(r.decade)) * r.decade) / d3.sum(v, (r) => r.n / tot.get(r.decade)), (r) => r.key);
+        order = [...peak.keys()].sort((a, b) => peak.get(a) - peak.get(b));
+      }
+      const mean = d3.rollup(multi, (v) => d3.mean(v, (c) => c.first), (c) => c.topic);
+      [...mean.keys()].sort((a, b) => mean.get(a) - mean.get(b)).forEach((k) => { if (!order.includes(k)) order.push(k); });
+      order = order.filter((k) => k !== 'Other or not named' && mean.has(k)).concat(mean.has('Other or not named') ? ['Other or not named'] : []);
+      // the longest-running courses carry their name: each gets a lane of its own, with the name above the bar
+      const nLab = ph ? 4 : 8;
+      const named = new Set(multi.slice().sort((a, b) => b.n - a.n || a.first - b.first).slice(0, nLab).map((c) => c.name));
+      const laneH = 5, laneGap = 3, nameH = 11, binPad = 7;
+      const bins = order.map((topic) => {
+        const cc = multi.filter((c) => c.topic === topic).sort((a, b) => a.first - b.first || b.last - a.last);
+        const lanes = []; // { end, named }
+        cc.filter((c) => named.has(c.name)).forEach((c) => { c.lane = lanes.length; lanes.push({ end: 9999, named: true }); });
+        cc.filter((c) => !named.has(c.name)).forEach((c) => {
+          let i = lanes.findIndex((l) => !l.named && l.end + 2 < c.first);
+          if (i < 0) { i = lanes.length; lanes.push({ end: 0, named: false }); }
+          lanes[i].end = c.last; c.lane = i;
+        });
+        let y = 0;
+        lanes.forEach((l) => { l.y = y + (l.named ? nameH : 0); y = l.y + laneH + laneGap; });
+        return { topic, cc, lanes, h: y - laneGap, multi: cc.length, all: courses.filter((c) => c.topic === topic).length };
+      });
+      const top = 18, labLine = ph ? 15 : 0;
+      let yy = top;
+      bins.forEach((b) => { b.top = yy + labLine + binPad / 2; yy = b.top + Math.max(b.h, ph ? 0 : 12) + binPad / 2; });
+      const { svg, width, height } = svgFor(elCs, yy + 4);
+      const lw = ph ? 3 : Math.min(width * 0.3, textWidth(svg, order) * (10.5 / 12) + 12);
+      const x = d3.scaleLinear([1904, 2027], [lw, width - 4]);
+      // years with no class records in the sources (from the classes list; none drawn if it is not loaded)
+      const known = cd.status === 'ok' ? new Set(cd.data.map((r) => +r.year)) : null;
+      const gaps = known ? d3.range(1904, 2027).filter((y) => !known.has(y)) : [];
+      svg.append('g').selectAll('rect').data(gaps).join('rect').attr('class', 'cs-gap').attr('data-key', 'No class records for the year')
+        .attr('x', (y) => x(y)).attr('width', (y) => x(y + 1) - x(y)).attr('y', top - 4).attr('height', height - top)
+        .style('fill', FILL.hatchw).on('mousemove', (event, y) => showTip(elCs, event, String(y), [[null, null, 'No class records found for this year']]))
+        .on('mouseleave', () => hideTip(elCs));
+      svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${top - 6})`)
+        .call(d3.axisTop(x).tickValues(ph ? [1910, 1950, 1990, 2020] : [1910, 1930, 1950, 1970, 1990, 2010]).tickFormat((d) => d).tickSize(-(height - top))).call(cleanAxis)
+        .call((g) => g.select('.domain').remove());
+      const q = document.getElementById('cls-q');
+      const pick = (c) => {
+        if (!q) return;
+        q.value = c.name; q.course = { name: c.name, terms: new Set(c.terms) };
+        if (q.refill) q.refill();
+        q.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      const runTxt = (c) => c.runs.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ');
+      bins.forEach((b, bi) => {
+        const g = svg.append('g').attr('transform', `translate(0,${b.top})`);
+        if (bi) svg.append('line').attr('class', 'gridline').attr('x1', 3).attr('x2', width - 4).attr('y1', b.top - binPad / 2 - labLine).attr('y2', b.top - binPad / 2 - labLine);
+        // the topic: at left on wide screens (shortened to fit), on its own line above its lanes on phones
+        const lab = g.append('text').attr('class', 'lbl').attr('font-size', 10.5).text(b.topic);
+        if (ph) { lab.attr('x', 3).attr('y', -5); lab.append('tspan').attr('class', 'cs-n').text(` · ${f(b.multi)} of ${f(b.all)} courses`);
+          if (lab.node().getComputedTextLength() > width - 6) lab.select('tspan').text(` · ${f(b.multi)} of ${f(b.all)}`); }
+        else {
+          lab.attr('x', lw - 8).attr('y', (b.lanes.length ? b.lanes[0].y : 0) + laneH / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+            .each(function () { let t = b.topic; while (this.getComputedTextLength() > lw - 12 && t.length > 6) { t = t.slice(0, -2); this.textContent = `${t}…`; } });
+          lab.append('title').text(`${b.topic}: ${f(b.multi)} of its ${f(b.all)} courses taught in two or more years`);
+        }
+        const cg = g.selectAll('g.cs').data(b.cc).join('g').attr('class', 'cs').attr('transform', (c) => `translate(0,${b.lanes[c.lane].y})`);
+        cg.append('rect').attr('class', 'cs-span').attr('data-key', 'First to last year taught').attr('x', (c) => x(c.first)).attr('width', (c) => x(c.last + 1) - x(c.first))
+          .attr('height', laneH).style('fill', FILL.grayl);
+        cg.each(function (c) {
+          d3.select(this).selectAll('rect.mark').data(c.runs).join('rect').attr('class', 'mark').attr('data-key', 'Years taught')
+            .attr('x', ([a]) => x(a)).attr('width', ([a, z]) => Math.max(1.2, x(z + 1) - x(a) - 0.6)).attr('height', laneH).style('fill', FILL.solid).style('stroke-width', 0);
+        });
+        cg.filter((c) => named.has(c.name)).append('text').attr('class', 'cs-name').attr('y', -3).attr('font-size', 10)
+          .each(function (c) {
+            const t = d3.select(this).text(`${c.name} · ${c.n} years`), w = this.getComputedTextLength();
+            const x0 = x(c.first);
+            t.attr('x', x0 + w <= width - 4 ? x0 : Math.max(lw, width - 4 - w));
+          });
+        cg.append('rect').attr('class', 'cs-hit').attr('x', (c) => x(c.first) - 2).attr('width', (c) => x(c.last + 1) - x(c.first) + 4)
+          .attr('y', -laneGap / 2).attr('height', laneH + laneGap).style('fill', 'transparent')
+          .on('mousemove', (event, c) => showTip(elCs, event, c.name, [
+            [null, null, c.topic],
+            [FILL.solid, null, `Taught in ${c.n} years: ${runTxt(c)}`],
+            ...(c.instructors.length ? [[null, 'Instructors named', c.instructors.join(', ')]] : []),
+            ...(c.others.length ? [[null, 'Also listed as', c.others.slice(0, 3).join('; ')]] : []),
+            [null, null, 'Click to list its terms in the table below'],
+          ]))
+          .on('mouseleave', () => hideTip(elCs))
+          .on('click', (event, c) => { hideTip(elCs); pick(c); });
+      });
+      legend(document.getElementById('lg-course-spans'), [['Years taught', FILL.solid], ['First to last year taught', FILL.grayl], ['No class records for the year', FILL.hatchw]]);
     }
   }
 
@@ -4060,11 +4563,11 @@
   let drawnMoved = false;
   window.addEventListener('resize', () => {
     if (drawnOnce && (document.documentElement.clientWidth !== drawnW || phone() !== drawnPhone)) drawnMoved = true;
-    // Likewise the chronicle's and science and society's figures kept when their tab is opened: one redrawn by its own
+    // Likewise the chronicle's, science's and society's figures kept when their tab is opened: one redrawn by its own
     // control at another width since would not match, so a tab whose width or layout has changed is drawn again.
-    const k = viewKey(); ['chronicle', 'science'].forEach((t) => { if (shownAt[t] !== k) shownAt[t] = null; });
+    const k = viewKey(); KEPT_TABS.forEach((t) => { if (shownAt[t] !== k) shownAt[t] = null; });
   });
-  // ---- economic contribution (section X) ---------------------------------------------------------------------
+  // ---- economic contribution (section XI) --------------------------------------------------------------------
   // Money in millions with two decimals ("$9.11M"), or thousands below $0.1 million; jobs with one decimal below 10.
   const usd = (v) => (Math.abs(v) >= 1e9 ? `$${d3.format('.3~r')(v / 1e9)}B` : Math.abs(v) >= 1e5 ? `$${(v / 1e6).toFixed(2)}M`
     : `$${f(Math.round(v / 1e3))}K`);
@@ -4083,7 +4586,7 @@
     econBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.econ === econMeasure)));
     safely(document.getElementById('ch-econ'), drawEcon);
     // (drawn for the current width: where that differs from the one the tab was last drawn at, it is drawn again on opening)
-    if (shownAt.science !== viewKey()) shownAt.science = null;
+    if (shownAt.society !== viewKey()) shownAt.society = null;
   }));
   const sensBtns = document.querySelectorAll('[data-sens]');
   sensBtns.forEach((b) => b.addEventListener('click', () => {
@@ -4478,14 +4981,18 @@
     }
   }
 
-  // The economic figures sit in the Science and society tab: drawn with the rest, and again when the tab is opened.
-  function drawChronicleEcon() {
+  // The economic figures sit in the Society tab, and the Aequorin and GFP figure (Fig. 19) in the Science tab's discoveries:
+  // drawn with the rest, and again when their tab is opened. drawChronicleEcon(tab) draws that tab's alone.
+  function drawChronicleEcon(tab = null) {
     [['ch-econ', drawEcon], ['ch-econ-res', drawEconRes], ['ch-econ-fund', drawEconFund],
-     ['ch-econ-cap', drawEconCap], ['ch-econ-gfp', drawEconGfp]].forEach(([id, fn]) => safely(document.getElementById(id), fn));
+     ['ch-econ-cap', drawEconCap], ['ch-econ-gfp', drawEconGfp]].forEach(([id, fn]) => {
+      const el = document.getElementById(id);
+      if (!tab || !el || tabOfEl(el) === tab) safely(el, fn);
+    });
   }
 
   // The report's and the methods' figures need their real width, so they are drawn only while their tab shows; a hidden one
-  // is noted and drawn when it is opened. drawAll(tab) draws that tab's figures alone (with the chronicle and science and
+  // is noted and drawn when it is opened. drawAll(tab) draws that tab's figures alone (with the chronicle, science and
   // society, as every draw does); drawAll() draws whichever is showing.
   const drawAll = (only = null) => {
     drawnOnce = true;
@@ -4701,17 +5208,32 @@
     safely(document.getElementById('ch-net'), drawNetwork);
     const pp = dash.data('people');
     if (pp.status === 'ok') {
-      const nh = pp.data.filter((r) => r.basis === 'historical').length;
+      const nh = pp.data.filter((r) => r.basis === 'historical').length, nr = pp.data.filter((r) => r.basis === 'records').length;
       document.getElementById('n-historical').textContent = nh ? `${f(nh)} people` : 'none listed';
+      document.getElementById('n-records').textContent = nr ? `${f(nr)} people` : 'none listed';
+      document.getElementById('n-core').textContent = f(pp.data.length);
+      if (coreCutoff()) { // the era cutoff, in the definition and in Fig. 11's level menu
+        document.querySelectorAll('.core-cutoff').forEach((e) => { e.textContent = coreCutoff(); });
+        document.getElementById('net-core-3').textContent = `C3 · adds records from ${coreCutoff()}`;
+      }
+      document.getElementById('tbl-people-n').textContent = `${f(pp.data.length)} people`;
+      // the wider levels of Fig. 11, counted from the list of every person at each level
+      const cl = dash.data('core_levels');
+      if (cl.status === 'ok') [2, 3].forEach((k) => {
+        document.getElementById(`n-core${k}`).textContent = f(cl.data.filter((r) => /^C[123]$/.test(r.core_level) && +r.core_level[1] <= k).length);
+      });
       document.querySelector('#tbl-people tbody').replaceChildren(...pp.data.map((r) => {
         const tr = document.createElement('tr'); tr.dataset.key = r.person_id;
         // "Now": still at FHL, where they went, no later record, or historical; with the year of death where a source gives it.
         const died = /\d/.test(String(r.death_year || '')) ? `died ${String(r.death_approx) === 'True' || r.death_approx === true ? 'c. ' : ''}${r.death_year}` : '';
-        const now = r.basis === 'historical' ? `Historical (roles ${r.first_fhl_year}–${r.last_fhl_year})${died ? `; ${died}` : ''}`
+        // historical people, and the records route (C): roles in the station's records, dated in the "Now" column
+        const hist = r.basis === 'historical' || r.basis === 'records';
+        const roles = `roles ${String(r.first_fhl_year) === String(r.last_fhl_year) ? r.first_fhl_year : `${r.first_fhl_year}–${r.last_fhl_year}`}`;
+        const now = hist ? (r.basis === 'historical' || !r.status || r.status === 'Historical' ? `Historical (${roles})`
+          : r.status === 'Still at FHL' ? `At FHL (${roles})` : `${r.status} (${roles})`) + (died ? `; ${died}` : '')
           : r.status === 'Still at FHL' ? (died ? `Was at FHL; ${died}` : 'At FHL')
             : r.status === 'Moved on' && r.went_to ? `Moved to ${r.went_to}${died ? `; ${died}` : ''}`
               : (died ? died.replace(/^d/, 'D') : r.status);
-        const hist = r.basis === 'historical';
         fillRow(tr, [[r.name, ''], [hist && !+r.fhl_works ? '—' : f(+r.fhl_works), 'num'], [r.by_type || '—', 'kinds'],
           [hist ? '' : String(r.first_fhl_year), 'num'], [hist ? '' : String(r.last_fhl_year), 'num'], [r.came_from || '—', ''], [now, '']]);
         return tr;
@@ -4846,7 +5368,7 @@
     if (window.FPD) safely(document.getElementById('disc-list'), window.FPD.draw);
     const elLs = document.getElementById('ch-linksrc');
     if (state(elLs, ['lineage'])) {
-      const rows = d3.rollups(dash.data('lineage').data, (v) => v.length, (l) => (l.source === 'Course page' ? 'Course record' : /^undergraduate thesis committee/.test(l.relationship) ? 'Undergraduate thesis committee' : l.source)).map(([source, n]) => ({ source, n })).sort((a, b) => b.n - a.n);
+      const rows = d3.rollups(dash.data('lineage').data, (v) => v.length, (l) => (/^(Reader correction|Reported by a colleague)/.test(l.source) ? 'Reader corrections' : l.source === 'Course page' ? 'Course record' : /^undergraduate thesis committee/.test(l.relationship) ? 'Undergraduate thesis committee' : l.source)).map(([source, n]) => ({ source, n })).sort((a, b) => b.n - a.n);
       hbars(elLs, rows, 'source', 'n', { fill: FILL.hatch });
     }
 
@@ -4855,7 +5377,7 @@
     // ---- chronicle of the station ------------------------------------------------------------------------------
     drawHistory();
     drawOverviews();
-    markShown(dash.data('staff').status !== 'ok' || !dash.data('history_events').data.length);
+    markShown(dash.data('staff').status !== 'ok' || dash.data('classes').status !== 'ok' || !dash.data('history_events').data.length);
 
     // ---- the prompts, as typed: when, and the output tokens each led to ----------------------------------------
     const pr = dash.data('prompts');
@@ -4916,15 +5438,23 @@
     const count = document.getElementById('pub-count');
     if (d.status !== 'ok') { count.textContent = ''; return; }
     const term = q.value.trim().toLowerCase();
-    const tier = tierSel.value, topic = topicSel.value;
-    const hits = d.data.filter((r) => (!tier || r.evidence_tier === tier) && (!topic || r.research_topic === topic) &&
+    const tier = tierSel.value, level = levelSel ? levelSel.value : '', topic = topicSel.value;
+    let pool = d.data;
+    if (level === 'P4') {
+      const p4d = dash.data('p4_publications');
+      if (p4d.status === 'loading') { count.textContent = 'Loading P4 candidates…'; body.replaceChildren(); return; }
+      pool = d.data.filter((r) => r.evidence_level === 'P4').concat(p4d.status === 'ok' ? p4d.data : []);
+    } else if (level) {
+      pool = d.data.filter((r) => r.evidence_level === level);
+    }
+    const hits = pool.filter((r) => (!tier || level === 'P4' || r.evidence_tier === tier) && (!topic || r.research_topic === topic) &&
       (!term || `${r.title} ${r.authors} ${r.venue}`.toLowerCase().includes(term)));
     const shown = hits.slice().sort((a, b) => (+b.year || 0) - (+a.year || 0)).slice(0, 300);
     count.textContent = `${f(hits.length)} matching · showing ${f(shown.length)}`;
     body.replaceChildren(...shown.map((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = r.record_id;
       fillRow(tr, [[r.year ? String(Math.round(+r.year)) : '', 'num'], [r.title, 'title'], [r.authors, ''], [r.venue, 'venue'],
-        [r.publication_type, ''], [r.research_topic, ''], [r.evidence_tier, ''], [r.why || '', 'why'],
+        [r.publication_type, ''], [r.research_topic, ''], [r.evidence_tier, ''], [r.evidence_level || '', ''], [r.why || '', 'why'],
         [r.citations === '' || r.citations == null ? '' : f(+r.citations), 'num']]);
       if (r.evidence) {
         const td = tr.querySelector('td.why'), dt = document.createElement('details'), sm = document.createElement('summary');
@@ -4935,6 +5465,7 @@
   }
   q.addEventListener('input', drawPubs);
   tierSel.addEventListener('change', drawPubs);
+  if (levelSel) levelSel.addEventListener('change', drawPubs);
   topicSel.addEventListener('change', drawPubs);
 </script>
 <script>
@@ -4997,7 +5528,7 @@
       if (!what.value.trim()) { show('Please write your correction or suggestion first.', true); what.focus(); return; }
       const body = new URLSearchParams();
       fields().forEach((el) => body.set(el.name, el.value));
-      body.set('page', `${copy()}${document.querySelector('.fp.tab-chronicle') ? ', chronicle tab' : document.querySelector('.fp.tab-science') ? ', science and society tab' : document.querySelector('.fp.tab-methods') ? ', methods tab' : ''}`);
+      body.set('page', `${copy()}${document.querySelector('.fp.tab-chronicle') ? ', chronicle tab' : document.querySelector('.fp.tab-science') ? ', science tab' : document.querySelector('.fp.tab-society') ? ', society tab' : document.querySelector('.fp.tab-methods') ? ', methods tab' : ''}`);
       sending = true; send.disabled = true; show('Sending…');
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
       try {
@@ -5151,7 +5682,7 @@ window.FP_CARTOON = {"wide": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=
     fill('census-agents', f(nCensus)); fill('census-share', pct(nCensus / nAll)); fill('all-agents', f(nAll));
     D.families.forEach((fm) => {
       if (fm.id === 'F1' || fm.id === 'F4') {
-        const t = fm.id === 'F1' ? `The publication census · ${f(nCensus)} agents (${pct(nCensus / nAll)})` : `The people, the history, the report, science and society · ${f(nAll - nCensus)} agents`;
+        const t = fm.id === 'F1' ? `The publication census · ${f(nCensus)} agents (${pct(nCensus / nAll)})` : `The people, the history, the report, the Science and Society tabs · ${f(nAll - nCensus)} agents`;
         g0.append('text').attr('class', 'fm-head').attr('x', 0).attr('y', y + 12).text(t);
         g0.append('line').attr('class', 'fm-rule').attr('x1', 0).attr('x2', W).attr('y1', y + 17).attr('y2', y + 17);
         y += 26;
@@ -5755,6 +6286,187 @@ window.FP_CARTOON = {"wide": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=
     }
   };
 
+  // ---- The rules: the three evidence scales (papers P, links L, people C) and the era cutoff -------------------------
+  // The prose is written here from methods_facts (export_methods_facts.py), so no count is typed into the text. The page
+  // holds the block itself, right after Fig. 34 (an empty <div id="fm-scales"> and a figure whose chart is #ch-cutoff); a page
+  // without it gets the block placed after Fig. 34, under its own subhead.
+  const CUTOFF_FIG = 35; // the figure number used when the page does not hold the cutoff figure itself (it follows Fig. 34)
+  const placeScales = () => {
+    const sec = el('method');
+    if (!sec) return;
+    if (!el('fm-scales')) {
+      const after = el('ch-linksrc') && el('ch-linksrc').closest('figure');
+      if (!after) return;
+      const head = mk('h3', 'fp-subhead', 'Evidence levels: papers, links and people');
+      head.id = 'evidence-levels';
+      const box = mk('div', 'fp-notes');
+      box.id = 'fm-scales';
+      after.after(head, box);
+    }
+    if (!el('ch-cutoff')) {
+      const fig = mk('figure', 'fp-fig fm-fig');
+      const chart = mk('div', 'fp-chart');
+      chart.id = 'ch-cutoff';
+      chart.dataset.source = 'era_cutoff';
+      const cap = mk('figcaption');
+      const h = mk('h3');
+      h.id = 'fig-cutoff';
+      h.append(mk('span', 'fig', `Fig. ${CUTOFF_FIG}.`), document.createTextNode('—Where the address rule stops finding FHL scientists.'));
+      const p = mk('p', 'cap');
+      p.dataset.fm = 'cutoff-cap';
+      const lg = mk('div', 'fp-legend');
+      lg.id = 'lg-cutoff';
+      cap.append(h, p, lg);
+      fig.append(chart, cap);
+      el('fm-scales').after(fig);
+    }
+  };
+  // {n:fact} a count, {y:fact} a year, {p:fact} a share as a percentage
+  const facts = () => new Map(dash.data('methods_facts').data.map((r) => [r.fact, r.value === '' || r.value == null ? null : +r.value]));
+  const fmt = (F, text) => text.replace(/\{([nyp]):(\w+)\}/g, (m, k, id) => {
+    const v = F.get(id);
+    if (v == null || Number.isNaN(v)) throw new Error(`rules: no value for ${id}`);
+    return k === 'n' ? f(v) : k === 'y' ? String(v) : pct(v);
+  });
+  const cutoffRef = () => { const s = document.querySelector('#fig-cutoff .fig'); return s ? s.textContent.replace(/\.$/, '') : `Fig. ${CUTOFF_FIG}`; };
+  const RULES = [
+    ['Three scales.', 'Each count in the report rests on evidence of a stated strength, graded on three scales: P for papers, '
+      + 'L for the links between teachers and students, and C for the FHL core scientists. The figures and tables show the '
+      + 'default level of each scale; a stricter or looser level changes what is counted, not how a record was read.'],
+    ['Papers.', 'P1: FHL in an author address ({n:paper_p1} Included records). P2: FHL named in the main text as where the '
+      + 'work was done, in the methods or as the study site ({n:paper_p2}). P3: FHL thanked or credited as a funder in the '
+      + 'acknowledgments ({n:paper_p3}); a record that could be read either way is given P3 unless FHL is recorded in a named '
+      + 'section of the main text. P4: the place name only, with FHL not named as an institution. Listed: on FHL\'s own '
+      + 'publication lists with no other evidence ({n:paper_listed}). The default counts P1 to P3 and Listed ({n:paper_default} '
+      + 'of the {n:paper_included} Included records other than news items, which take no level); {n:paper_unleveled} carry no '
+      + 'level because their kind of evidence was not coded, and {n:paper_p4} sit at P4 and stay in the census on their earlier '
+      + 'decisions. Outside the default counts, {n:paper_p4_outside} unverified P4 candidates (place name only, without FHL '
+      + 'named as an institution) are published in p4_publications.csv, selectable at P4 in Table III and listed on the '
+      + 'Unverified sheet of the census workbook.'],
+    ['Links.', 'Each link of the mentoring network (Fig. 11) has a level and a role. L1, documented: a thesis record, '
+      + 'Wikidata, a roster, CV or profile that states the role, a course record or the person\'s own report '
+      + '({n:link_l1} links); mentors inferred from co-authorship whose role a source confirmed are L1. L2, inferred mentoring: '
+      + 'the first-author and last-author pattern with no confirming source ({n:link_l2}), drawn dashed and counted as a probable '
+      + 'student. L3, colleagues: two people of the network who share at least two distinct FHL census works with at most 25 '
+      + 'authors and are not linked as teacher and student. Datasets and software, conference papers and abstracts, student and '
+      + 'course reports, and preprints with a published version are left out, and records that share a DOI or a title count '
+      + 'once ({n:colleague_pairs} pairs among {n:colleague_people} people, published as a separate file and never counted as '
+      + 'students). L4, acknowledged help: thanks only ({n:link_l4}). The default is L1. '
+      + 'Roles fall into seven classes: graduate advisor ({n:link_role_graduate_advisor}), postdoc supervisor '
+      + '({n:link_role_post_doc_supervisor}), research mentor ({n:link_role_research_mentor}), committee '
+      + '({n:link_role_committee}), taught at FHL ({n:link_role_taught_at_FHL}), lab team ({n:link_role_lab_team}: technicians, '
+      + 'staff and volunteers in a lab) and acknowledged ({n:link_role_acknowledged}). Only graduate advisor, postdoc supervisor '
+      + 'and research mentor links count as students: {n:link_students_l1} links at L1, the default and Fig. 11 as first shown, '
+      + 'and {n:link_students} at L1 and L2 together; courses, committees and lab teams are drawn but not counted. A research '
+      + 'mentor link counts as postdoc rather than student when a sourced degree year shows the junior person already held a '
+      + 'doctorate in the year of the link, and a stated graduate role is never moved (links moved: {n:link_postdoc_flips}). '
+      + 'The FHL-tie filter, off by default, keeps a link only when the student has an FHL census paper or is an '
+      + 'FHL core scientist, or when the link comes from an FHL course page, a source naming FHL or a record placing it at '
+      + 'Friday Harbor: {n:link_fhl_tie} links pass it, and the students counted at L1 fall from {n:link_students_l1} to '
+      + '{n:link_students_l1_fhl_tie} (at L1 and L2, from {n:link_students} to {n:link_students_fhl_tie}). Colleague pairs '
+      + '(L3) always pass the filter, since their shared FHL works are themselves a tie to the station.'],
+    ['People.', 'FHL core scientists are counted through three routes. A, address: FHL, or the station under an earlier name, '
+      + 'as their address on at least three verified publications, in every era. B, research site: FHL named as the place of '
+      + 'the work on at least five papers over at least three different years, checked against a role at FHL. C, records: a '
+      + 'research or teaching role at the station documented with a source in its records (staff and resident records, courses '
+      + 'taught, the Regents\' minutes, the station\'s chronicle) over at least three years. Natural and social scientists count; '
+      + 'instructors in the humanities do not. C1, the default, counts route A in every era and route C for careers that began '
+      + 'before {y:core_cutoff}: {n:core_c1} people, {n:core_c1_address} identified by address, {n:core_c1_historical} historical '
+      + 'FHL core scientists and {n:core_c1_records} more from the records. C2 also counts route B ({n:core_c2}, '
+      + '{n:core_c2_more} more). C3 also counts route C for careers that began in {y:core_cutoff} or later ({n:core_c3}, '
+      + '{n:core_c3_more} more). Across the three levels, {n:core_route_A} people qualify by route A alone, {n:core_route_A_B} '
+      + 'by A and B, {n:core_route_A_B_C} by all three, {n:core_route_B} by B alone, {n:core_route_B_C} by B and C, and '
+      + '{n:core_route_C} by C alone. The data files people.csv and core_levels.csv give each person\'s level, route and a '
+      + 'one-sentence reason with its source; {n:core_held} people were checked and are not counted at any level (fewer than '
+      + 'three documented years, a role only tangential to research or teaching, or FHL only the venue of a meeting).'],
+    ['Historical FHL core scientists and the chronicle.', 'All {n:core_c1_historical} historical FHL core scientists (a '
+      + 'documented role before about 1985 as director or resident investigator, or teaching or research at the station in at '
+      + 'least two seasons) count at C1 on the evidence recorded for them, whether or not route C alone would reach them. Being '
+      + 'named in the chronicle of the station is not enough on its own: it also names university presidents, politicians, '
+      + 'donors and architects, so each person named there needs a role check, with a source, showing research or teaching at '
+      + 'FHL. Scientists named in the chronicle with such a role whose careers began before {y:core_cutoff} count at C1 even '
+      + 'with fewer than three documented years ({n:core_c1_short} people); this exception does not extend to the research '
+      + 'associates listed in the Regents\' minutes for 1964–68.'],
+    ['Why {y:cutoff_year}.', 'The address rule finds a scientist only when their papers carry an address. To see where it '
+      + 'stops working, it was tested against an independent list of {n:cutoff_known} known FHL scientists (directors, resident '
+      + 'and research faculty and staff scientists from the staff records, the historical FHL core scientists, and scientists '
+      + 'named in the chronicle), grouped by the 5-year period in which their FHL career began (__FIG__). Of those whose careers '
+      + 'began before {y:cutoff_year}, the rule finds {n:cutoff_before_found} of {n:cutoff_before_known} ({p:cutoff_before_recall}; '
+      + '95% Wilson interval {p:cutoff_before_lo}–{p:cutoff_before_hi}); from {y:cutoff_year} on, {n:cutoff_after_found} of '
+      + '{n:cutoff_after_known} ({p:cutoff_after_recall}; {p:cutoff_after_lo}–{p:cutoff_after_hi}). The cutoff is the start of '
+      + 'the first period after which recall stays near its modern level, and it agrees with a least-squares single-step '
+      + 'changepoint in recall by career start at {y:cutoff_changepoint} (profile interval {y:cutoff_changepoint_lo}–'
+      + '{y:cutoff_changepoint_hi}). Before the cutoff the records route counts at the default level, because the address rule '
+      + 'misses most FHL scientists there; from it on, the address rule finds most of them, and records alone count only at C3. '
+      + 'A second break, in the share of Included papers whose main text the census could read, falls about {y:fulltext_break} '
+      + '({p:fulltext_before} before, {p:fulltext_after} from then on). It reflects how findable a paper is rather than the '
+      + 'habit of printing an address, and it does not set the cutoff.'],
+  ];
+  const drawScales = (box) => {
+    if (box.dataset.fmOwn === 'page' || (box.childElementCount && !box.dataset.fmOwn)) { box.dataset.fmOwn = 'page'; return; } // the page wrote its own text
+    box.dataset.fmOwn = 'js';
+    const F = facts();
+    box.replaceChildren(...RULES.map(([runin, text]) => {
+      const p = mk('p');
+      p.append(mk('span', 'runin', fmt(F, runin)), document.createTextNode('—' + fmt(F, text).replace('__FIG__', cutoffRef())));
+      return p;
+    }));
+    const cap = document.querySelector('[data-fm="cutoff-cap"]');
+    if (cap) cap.textContent = fmt(F, 'Each dot is the share of the known FHL scientists whose FHL career began in a 5-year period '
+      + 'that the address rule finds (at least three FHL-address publications); lines are 95% Wilson intervals, and the figures '
+      + 'under the axis give those found of those known (left out on a phone; point to a period to read them). The vertical line marks the {y:cutoff_year} cutoff, the shaded band the '
+      + 'changepoint\'s profile interval ({y:cutoff_changepoint_lo}–{y:cutoff_changepoint_hi}), and the dashed lines the recall '
+      + 'before and after the cutoff, pooled. Periods with no known scientist are left out.');
+  };
+
+  // ---- the cutoff figure: recall of known FHL scientists by career start, with 95% Wilson intervals
+  const drawCutoff = (box) => {
+    const ph = phone();
+    const F = facts();
+    const bins = dash.data('era_cutoff').data.map((r) => ({ start: +r.start, end: +r.end, n: +r.n_known, k: +r.n_found, p: +r.recall, lo: +r.lo, hi: +r.hi }));
+    const cut = F.get('cutoff_year'), cpLo = F.get('cutoff_changepoint_lo'), cpHi = F.get('cutoff_changepoint_hi');
+    const H = ph ? 240 : 290, m = { t: 22, r: 10, b: ph ? 40 : 46, l: 40 };
+    const { svg, width } = svgFor(box, H);
+    const x0 = d3.min(bins, (d) => d.start), x1 = d3.max(bins, (d) => d.end + 1); // the periods of era_cutoff
+    const x = d3.scaleLinear([x0, x1], [m.l, width - m.r]);
+    const y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).tickValues([0, 0.25, 0.5, 0.75, 1]).tickFormat(pct).tickSize(-(width - m.l - m.r)))
+      .call((g) => g.attr('font-size', null).attr('font-family', null).classed('axis', true)).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b + 16})`)
+      .call(d3.axisBottom(x).ticks(ph ? 5 : 7).tickFormat(d3.format('d')).tickSize(0))
+      .call((g) => g.attr('font-size', null).attr('font-family', null).classed('axis', true)).call((g) => g.select('.domain').remove());
+    if (cpLo != null && cpHi != null) {
+      svg.append('rect').attr('class', 'mark').attr('data-key', 'changepoint interval').attr('x', x(cpLo)).attr('width', x(cpHi) - x(cpLo))
+        .attr('y', m.t).attr('height', H - m.b - m.t).style('fill', FILL.grayl).style('opacity', 0.6);
+    }
+    [['cutoff_before_recall', x0, cut], ['cutoff_after_recall', cut, x1]].forEach(([id, a, b]) => {
+      const v = F.get(id);
+      if (v == null) return;
+      svg.append('line').attr('class', 'base').attr('data-key', 'pooled').attr('x1', x(a)).attr('x2', x(b)).attr('y1', y(v)).attr('y2', y(v))
+        .style('stroke-dasharray', '4 3');
+      svg.append('text').attr('class', 'fm-small').attr('x', a < cut ? x(b) - 4 : x(a) + 4).attr('y', y(v) - 4)
+        .attr('text-anchor', a < cut ? 'end' : 'start').text(`${pct(v)} pooled`);
+    });
+    svg.append('line').attr('class', 'base').attr('x1', x(cut)).attr('x2', x(cut)).attr('y1', m.t - 6).attr('y2', H - m.b).style('stroke-width', 1.5);
+    svg.append('text').attr('class', 'fm-small').attr('x', x(cut) + 4).attr('y', m.t - 8).text(`cutoff ${cut}`);
+    const g = svg.selectAll('g.bin').data(bins).join('g').attr('class', 'bin').attr('data-key', 'recall')
+      .attr('transform', (d) => `translate(${x((d.start + d.end) / 2)},0)`);
+    g.append('line').attr('class', 'base').attr('y1', (d) => y(d.lo)).attr('y2', (d) => y(d.hi));
+    g.append('circle').attr('class', 'mark').attr('cy', (d) => y(d.p)).attr('r', ph ? 3.5 : 4.5).style('fill', FILL.solid);
+    if (!ph) g.append('text').attr('class', 'fm-small').attr('y', H - m.b + 4).attr('dy', '0.7em').attr('text-anchor', 'middle').text((d) => `${d.k}/${d.n}`);
+    g.append('rect').attr('x', -6).attr('width', 12).attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+      .on('mousemove', (event, d) => showTip(box, event, `Careers begun ${d.start}–${d.end}`,
+        [[FILL.solid, 'found by address', `${f(d.k)} of ${f(d.n)} known (${pct(d.p)})`], [null, '95% interval', `${pct(d.lo)}–${pct(d.hi)}`]]))
+      .on('mouseleave', () => hideTip(box));
+    svg.append('text').attr('class', 'fm-small').attr('x', m.l).attr('y', H - 2).text('Career start at FHL (5-year periods)');
+    const lg = el('lg-cutoff');
+    legend(lg, [['recall in a period, with 95% interval', FILL.solid, 'recall'], ['changepoint interval', FILL.grayl, 'changepoint interval'],
+      ['pooled recall before and after the cutoff', null, 'pooled']]);
+    const pooledKey = lg && lg.querySelector('[data-key="pooled"] svg'); // drawn as the dashed line it stands for, not a box
+    if (pooledKey) pooledKey.innerHTML = '<line x1="1" x2="15" y1="5.5" y2="5.5" style="stroke: var(--fp-ink); stroke-width: 1.2; stroke-dasharray: 4 3"/>';
+  };
+
   const IDS = ['methods_facts', 'ai_workflows', 'agents'];
   const draw = () => {
     const sec = el('method');
@@ -5771,6 +6483,9 @@ window.FP_CARTOON = {"wide": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=
     fig('ch-push-did', [], drawPush);
     fig('ch-checks', ['methods_checks'], drawChecks);
     fig('ch-trust', ['audit_by_stratum', 'audit_tiers'], drawTrust);
+    // the rules and the cutoff figure need only methods_facts (and era_cutoff), not the AI-run tables
+    if (dash.data('methods_facts').status === 'ok') safely(el('fm-scales'), drawScales);
+    safely(el('ch-cutoff'), (box) => { if (state(box, ['methods_facts', 'era_cutoff'])) drawCutoff(box); });
   };
   const showRun = (rn) => {
     if (!dash.data('ai_workflows').data.length) return;
@@ -5790,12 +6505,13 @@ window.FP_CARTOON = {"wide": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=
     if (!box || !box.offsetParent || cartoonWide == null || (box.clientWidth >= CARTOON_WIDE) === cartoonWide) return;
     if (IDS.every((id) => dash.data(id).status === 'ok')) safely(box, (b) => drawCartoon(b, load()));
   });
+  try { placeScales(); } catch (e) { console.error(e); }
   window.FPM = { draw, showRun };
   if (dash.data('methods_facts').status === 'ok') draw();
 })();
 </script>
 <script>
-// The Science and society tab's list of discoveries and scientific contributions: one folded subsection per entry, grouped by field.
+// The Science tab's list of discoveries and scientific contributions: one folded subsection per entry, grouped by field.
 // Loaded after the page's main script; built once from the discoveries and discovery_refs datasets. The aequorin and GFP
 // figure and table stay in the page as written, so they still show if the data fail, and move into that entry when it is built.
 (() => {

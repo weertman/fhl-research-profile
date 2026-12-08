@@ -51,7 +51,7 @@ decade,topic,n
 1970,Ecology,3
 1970,Fishes,2
 1970,General marine biology,2
-1970,Invertebrate zoology,26
+1970,Invertebrate zoology,27
 1970,Marine botany and algae,9
 1970,"Microbes, symbiosis and disease",3
 1970,Other or not named,3
@@ -70,6 +70,7 @@ decade,topic,n
 1990,General marine biology,4
 1990,Invertebrate zoology,21
 1990,Marine botany and algae,8
+1990,Methods and skills,1
 1990,Neurobiology and behavior,3
 1990,Oceanography,3
 1990,Other or not named,1
@@ -115,11 +116,11 @@ decade,topic,n
 2020,Ecology,12
 2020,Evolution and systematics,4
 2020,Fishes,3
-2020,General marine biology,23
+2020,General marine biology,25
 2020,Invertebrate zoology,10
 2020,Marine birds and mammals,9
 2020,Marine botany and algae,8
-2020,Methods and skills,4
+2020,Methods and skills,5
 2020,"Microbes, symbiosis and disease",2
 2020,Oceanography,11
 2020,Other or not named,19

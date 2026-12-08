@@ -1,5 +1,5 @@
 institution,role,people,names,city,country,lat,lon
-Florida State University,came from,4,Claudia E. Mills; John H. Henson; Edsel A. Caine; Tamara M. McGovern,Tallahassee,United States,30.43826,-84.28073
+Florida State University,came from,3,John H. Henson; Edsel A. Caine; Tamara M. McGovern,Tallahassee,United States,30.43826,-84.28073
 University of Notre Dame,came from,1,James William Truman,Notre Dame,United States,41.70019,-86.23793
 Boston University,came from,1,Robert C. Terwilliger,Boston,United States,42.35843,-71.05977
 Universitat de Miguel Hernández d'Elx,came from,1,Iván Quesada,Elche,Spain,38.26218,-0.70107
@@ -47,7 +47,7 @@ University of Washington,came from,60,Megan N. Dethier; David O. Duggins; Thomas
 University of Zurich,came from,2,Andreas Heyland; Volker Schmid,Zurich,Switzerland,47.36667,8.55
 "University of California, Irvine",came from,2,Joann J. Otto; Robin J. Fales,Irvine,United States,33.66946,-117.82311
 Cornell University,came from,1,Stacy C. Farina,Ithaca,United States,42.44063,-76.49661
-University of Victoria,came from,1,Russell C. Wyeth,Victoria,Canada,48.4359,-123.35155
+University of Victoria,came from,2,Claudia E. Mills; Russell C. Wyeth,Victoria,Canada,48.4359,-123.35155
 University of Massachusetts Amherst,came from,3,Adam P. Summers; Winsor H. Watson; Elizabeth L. Brainerd,Amherst Center,United States,42.37537,-72.51925
 University of Würzburg,came from,1,Federico D. Brown,Würzburg,Germany,49.79391,9.95121
 University of South Florida,came from,1,Larry R. McEdward,Tampa,United States,27.94752,-82.45843
@@ -114,7 +114,7 @@ New England College,went to,1,James M. Newcomb,Henniker,United States,43.1780624
 St. Francis Xavier University,went to,1,Russell C. Wyeth,Antigonish,Canada,45.616851806640625,-61.99858093261719
 "California State University, Stanislaus",went to,1,Pamela Roe,Turlock,United States,37.494659423828125,-120.84658813476562
 Princeton University,went to,1,Frank H. Johnson,Princeton,United States,40.34872,-74.65905
-University of Washington,went to,10,Kenneth P. Sebens; Helen R. Whiteley; Alexander T. Lowe; Jonathan B. Alberts; Richard A. Cloney; Terrie Klinger; Amanda L. Rychel; Daniel Grünbaum,Seattle,United States,47.60621,-122.33207
+University of Washington,went to,7,Helen R. Whiteley; Alexander T. Lowe; Jonathan B. Alberts; Richard A. Cloney; Amanda L. Rychel; Linda G. Wordeman; Shawn M. Luttrell,Seattle,United States,47.60621,-122.33207
 Tohoku University,went to,1,Shigeki Mizuno,Sendai,Japan,38.26667,140.86667
 Aarhus University,went to,1,Kjell Johansen,Aarhus,Denmark,56.15674,10.21076
 Washington University in St. Louis,went to,1,Clara F. Asnes,St Louis,United States,38.62727,-90.19789

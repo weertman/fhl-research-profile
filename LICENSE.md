@@ -15,4 +15,4 @@ Not covered:
   Web of Science and the other sources named in `README.md`, under their own terms.
 
 Suggested citation: Claude Opus 5.5, Willem Lee Weertman and Marjorie Wonham (2026). *A century of research at Friday
-Harbor Laboratories*. Web report, https://weertman.github.io/fhl-research-profile/.
+Harbor Laboratories*. Web report, version 1.1, https://weertman.github.io/fhl-research-profile/.
